@@ -1,0 +1,2749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OVA Premium · Módulo 3: Places & Directions · Con Panel Docente</title>
+    <style>
+        /* ===== RESET Y ESTILOS BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0b1120;
+            color: #e8edf5;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== UTILIDADES ===== */
+        .text-slate-400 { color: #94a3b8; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-white { color: #ffffff; }
+        .text-blue-400 { color: #60a5fa; }
+        .text-emerald-400 { color: #10b981; }
+        .text-yellow-400 { color: #facc15; }
+        .text-red-400 { color: #f87171; }
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .font-bold { font-weight: 700; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .text-2xl { font-size: 1.5rem; }
+        .text-3xl { font-size: 1.875rem; }
+        .text-4xl { font-size: 2.25rem; }
+        .text-5xl { font-size: 3rem; }
+        .text-xs { font-size: 0.75rem; }
+        .text-sm { font-size: 0.875rem; }
+        .text-base { font-size: 1rem; }
+        .text-lg { font-size: 1.125rem; }
+        .text-xl { font-size: 1.25rem; }
+        .uppercase { text-transform: uppercase; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .leading-none { line-height: 1; }
+        .italic { font-style: italic; }
+
+        .bg-slate-800 { background: #1e293b; }
+        .bg-slate-900 { background: #0f172a; }
+        .bg-indigo-600 { background: #4f46e5; }
+        .bg-emerald-500 { background: #10b981; }
+        .bg-transparent { background: transparent; }
+        .border { border: 1px solid; }
+        .border-slate-700 { border-color: #334155; }
+        .border-indigo-500 { border-color: #6366f1; }
+        .border-emerald-500 { border-color: #10b981; }
+        .border-red-500 { border-color: #ef4444; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-full { border-radius: 9999px; }
+        .border-none { border-style: none; }
+
+        .flex { display: flex; }
+        .flex-wrap { flex-wrap: wrap; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-1 { gap: 0.25rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .gap-8 { gap: 2rem; }
+
+        .w-full { width: 100%; }
+        .w-auto { width: auto; }
+        .max-w-2xl { max-width: 42rem; }
+        .max-w-7xl { max-width: 80rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-3 { margin-top: 0.75rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-6 { margin-top: 1.5rem; }
+        .mt-8 { margin-top: 2rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .p-4 { padding: 1rem; }
+        .p-6 { padding: 1.5rem; }
+        .p-8 { padding: 2rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .px-8 { padding-left: 2rem; padding-right: 2rem; }
+
+        .hidden { display: none; }
+        .block { display: block; }
+        .inline-flex { display: inline-flex; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .z-10 { z-index: 10; }
+        .z-40 { z-index: 40; }
+        .z-50 { z-index: 50; }
+        .sticky { position: sticky; }
+        .top-0 { top: 0; }
+        .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        .overflow-hidden { overflow: hidden; }
+        .overflow-x-auto { overflow-x: auto; }
+        .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 17, 32, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            background: linear-gradient(145deg, #162440, #0f1a2f);
+            border: 1px solid #2d4b7c;
+            border-radius: 24px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+        }
+        .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
+        .modal-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .modal-title { font-size: 1.5rem; font-weight: 700; color: #93bbfc; margin-bottom: 0.8rem; }
+        .modal-message { color: #cbd5e1; margin-bottom: 2rem; font-size: 1rem; }
+        .modal-actions { display: flex; gap: 1rem; justify-content: center; }
+
+        /* ===== MODAL PARA ACTA DE COMPROMISO ===== */
+        .modal-content-acta {
+            max-width: 600px;
+            text-align: left;
+        }
+        .modal-content-acta .acta-texto {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            max-height: 320px;
+            overflow-y: auto;
+            padding-right: 8px;
+            margin-bottom: 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.2rem 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #4f46e5;
+        }
+        .modal-content-acta .acta-texto strong { color: #93bbfc; }
+        .modal-content-acta .acta-check {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 1rem 0 1.5rem 0;
+            padding: 0.8rem 1.2rem;
+            background: rgba(79, 70, 229, 0.1);
+            border-radius: 12px;
+            border: 1px solid rgba(79, 70, 229, 0.2);
+        }
+        .modal-content-acta .acta-check input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #4f46e5;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .modal-content-acta .acta-check label {
+            color: #e2e8f0;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .modal-content-acta .btn-aceptar-acta {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 0.8rem 2.5rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0.5;
+            pointer-events: none;
+            width: 100%;
+        }
+        .modal-content-acta .btn-aceptar-acta.enabled {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content-acta .btn-aceptar-acta.enabled:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(79, 70, 229, 0.4);
+        }
+
+        /* ===== MODAL DE BLOQUEO ===== */
+        .modal-content-bloqueo {
+            max-width: 480px;
+            border-color: #ef4444;
+        }
+        .modal-content-bloqueo .modal-title { color: #f87171; }
+
+        /* ===== HEADER ===== */
+        .institutional-header {
+            background: linear-gradient(145deg, #0f1a2f, #1a2744);
+            border-bottom: 2px solid #2d4b7c;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 20, 60, 0.6);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(8px);
+        }
+        .header-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.2rem;
+        }
+        .header-brand { display: flex; align-items: center; gap: 1rem; }
+        .unad-logo-text {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #93bbfc;
+            background: rgba(79, 70, 229, 0.2);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #2d4b7c;
+        }
+        .header-title h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+        .header-title .sub { font-size: 0.85rem; color: #94a3b8; font-weight: 400; }
+        .header-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            backdrop-filter: blur(4px);
+        }
+        .meta-item { text-align: center; }
+        .meta-item .label { font-size: 0.65rem; text-transform: uppercase; color: #7b8ca8; letter-spacing: 0.5px; font-weight: 600; }
+        .meta-item .value { font-size: 1.1rem; font-weight: 700; color: #93bbfc; }
+
+        /* ===== DASHBOARD DE INICIO ===== */
+        .dashboard-inicio {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px auto;
+            max-width: 1100px;
+            padding: 0 1.2rem;
+        }
+        @media (max-width: 768px) {
+            .dashboard-inicio { grid-template-columns: 1fr; }
+        }
+        .col-estudiante, .col-docente {
+            background: rgba(20, 34, 60, 0.7);
+            backdrop-filter: blur(6px);
+            border: 1px solid #1e3a5f;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+        .col-estudiante h2, .col-docente h2 {
+            color: #93bbfc;
+            font-size: 20px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+            padding-bottom: 8px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { font-weight: 600; font-size: 14px; margin-bottom: 4px; color: #93bbfc; }
+        .form-group input, .form-group select {
+            padding: 10px 14px;
+            border: 2px solid #1e3a5f;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.2s;
+            background-color: #0f172a;
+            color: #e8edf5;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: #4f46e5; outline: none; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            box-shadow: 0 4px 16px rgba(79, 70, 229, 0.3);
+        }
+        .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(79, 70, 229, 0.5); }
+        .btn-secondary {
+            background: rgba(79, 70, 229, 0.15);
+            color: #93bbfc;
+            border: 1px solid #2d4b7c;
+        }
+        .btn-secondary:hover { background: rgba(79, 70, 229, 0.25); border-color: #4f46e5; }
+        .btn-outline {
+            background: transparent;
+            color: #94a3b8;
+            border: 1px solid #475569;
+        }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+        .btn-orange {
+            background: #e67e22;
+            color: #fff;
+            border-radius: 8px;
+        }
+        .btn-orange:hover { background: #d35400; }
+        .btn-block { width: 100%; justify-content: center; }
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-danger:hover { background: #dc2626; }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+
+        /* ===== PROGRESS ===== */
+        .progress-section {
+            background: rgba(18, 30, 51, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #1e3a5f;
+            padding: 0.8rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .progress-stats { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+        .stat { display: flex; align-items: center; gap: 0.4rem; font-size: 0.9rem; }
+        .stat .num { font-weight: 700; color: #60a5fa; font-size: 1.1rem; }
+        .stat .num.incidentes { color: #facc15; }
+        .stat .num.incidentes.danger { color: #ef4444; animation: pulse-incidente 1s infinite; }
+        @keyframes pulse-incidente {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .progress-bar-track { flex: 1; min-width: 150px; height: 8px; background: #1e293b; border-radius: 12px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #4f46e5, #7c3aed); border-radius: 12px; transition: width 0.4s ease; }
+
+        /* ===== MAIN ===== */
+        .main-container { max-width: 1100px; margin: 2rem auto; padding: 0 1.2rem; }
+        .section-card {
+            background: rgba(20, 34, 60, 0.7);
+            backdrop-filter: blur(6px);
+            border: 1px solid #1e3a5f;
+            border-radius: 24px;
+            padding: 2rem 2rem 1.8rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #93bbfc;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        /* ===== SPEAKING ===== */
+        .speak-item {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid #2d4b7c;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+            transition: all 0.3s;
+        }
+        .speak-item.success {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+        }
+        .speak-item .header-speak {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(45, 75, 124, 0.5);
+            padding-bottom: 0.5rem;
+        }
+        .speak-item .header-speak .num-title { font-weight: 600; color: #93bbfc; }
+        .speak-item .phonetic-guide {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            font-style: italic;
+            padding: 0.5rem 0.8rem;
+            border-left: 3px solid #4f46e5;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1rem;
+        }
+        .speak-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+        .speak-controls button {
+            background: #1e293b;
+            border: 1px solid #4f46e5;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .speak-controls button:hover:not(:disabled) { background: #4f46e5; transform: translateY(-2px); }
+        .speak-controls button:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+        .status { font-size: 0.9rem; font-weight: 600; min-width: 100px; text-align: center; }
+        .status.pending { color: #94a3b8; }
+        .status.success { color: #10b981; }
+
+        .word-bank-speaking {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            min-height: 52px;
+            padding: 0.8rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 2px dashed #2d4b7c;
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+        }
+        .word-bank-speaking .word-chip {
+            background: #1e293b;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            border: 1px solid #4f46e5;
+            transition: all 0.2s;
+            user-select: none;
+            font-weight: 500;
+        }
+        .word-bank-speaking .word-chip:hover { background: #4f46e5; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
+        .word-bank-speaking .word-chip.used { opacity: 0; pointer-events: none; transform: scale(0.8); }
+
+        .answer-area-speaking {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            min-height: 52px;
+            padding: 0.8rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #1e3a5f;
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+        }
+        .answer-area-speaking .word-chip {
+            background: #4f46e5;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            border: 1px solid #7c3aed;
+            user-select: none;
+            font-weight: 500;
+        }
+        .answer-area-speaking .word-chip:hover { background: #ef4444; border-color: #dc2626; }
+
+        .speak-progress {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+        .speak-progress .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #1e293b;
+            transition: background 0.3s;
+        }
+        .speak-progress .dot.done { background: #10b981; }
+
+        /* ===== WRITING (SCRAMBLE) ===== */
+        .scramble-item {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid #2d4b7c;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .scramble-item .prompt { color: #cbd5e1; margin-bottom: 1rem; font-weight: 500; }
+        .word-bank, .answer-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            min-height: 52px;
+            padding: 0.8rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        .word-bank { background: rgba(0, 0, 0, 0.2); border: 2px dashed #2d4b7c; }
+        .answer-area { background: rgba(0, 0, 0, 0.3); border: 2px solid #1e3a5f; }
+        .word-chip {
+            background: #1e293b;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            border: 1px solid #4f46e5;
+            transition: all 0.2s;
+            user-select: none;
+            font-weight: 500;
+        }
+        .word-bank .word-chip:hover { background: #4f46e5; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3); }
+        .word-chip.used { opacity: 0; pointer-events: none; transform: scale(0.8); }
+        .answer-area .word-chip { background: #4f46e5; border-color: #7c3aed; }
+        .answer-area .word-chip:hover { background: #ef4444; border-color: #dc2626; }
+        .scramble-item .check-btn {
+            background: #4f46e5;
+            border: none;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .scramble-item .check-btn:hover:not(:disabled) { background: #7c3aed; transform: translateY(-2px); }
+        .scramble-item .check-btn:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; border: 1px solid #475569; }
+        .scramble-item .result { margin-top: 0.8rem; font-weight: 600; font-size: 1.1rem; }
+        .result.success { color: #10b981; }
+        .result.fail { color: #f87171; }
+        .scramble-item.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.08); }
+
+        /* ===== LISTENING, READING, GRAMMAR ===== */
+        .question-block {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+        }
+        .question-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .q-head {
+            display: flex;
+            align-items: baseline;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .q-number {
+            background: #1e3a5f;
+            color: #93bbfc;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.2rem 1rem;
+            border-radius: 20px;
+            border: 1px solid #2d4b7c;
+        }
+        .q-text { font-size: 1.1rem; font-weight: 600; }
+        .q-transcript {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            font-style: italic;
+            color: #b3c7e5;
+            font-size: 0.95rem;
+            border-left: 4px solid #4f46e5;
+            margin: 0.8rem 0 1.2rem 0;
+            display: none;
+        }
+        .q-transcript.show { display: block; }
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.4rem;
+            background: rgba(15, 23, 42, 0.5);
+            border: 2px solid #1e3a5f;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-item:hover:not(.disabled) { border-color: #4f46e5; background: rgba(79, 70, 229, 0.1); transform: translateX(4px); }
+        .option-item input[type="radio"] { width: 20px; height: 20px; accent-color: #4f46e5; cursor: pointer; flex-shrink: 0; }
+        .option-item .letter { font-weight: 700; color: #7b8ca8; min-width: 28px; font-size: 1.1rem; }
+        .option-item.selected { border-color: #4f46e5; background: rgba(79, 70, 229, 0.15); }
+        .option-item.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.15); }
+        .option-item.incorrect { border-color: #ef4444; background: rgba(239, 68, 68, 0.12); }
+        .option-item.disabled { opacity: 0.7; cursor: not-allowed; pointer-events: none; }
+        .feedback-box {
+            margin-top: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            display: none;
+            font-size: 1rem;
+        }
+        .feedback-box.show { display: block; animation: fadeSlide 0.3s ease; }
+        .feedback-box.correct { background: rgba(16, 185, 129, 0.15); border-left: 4px solid #10b981; }
+        .feedback-box.incorrect { background: rgba(239, 68, 68, 0.12); border-left: 4px solid #ef4444; }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+            border: 1px solid #2d4b7c;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .play-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+        .play-btn:hover { transform: scale(1.1); box-shadow: 0 0 20px rgba(79, 70, 229, 0.6); }
+        .play-btn.playing { animation: pulse 1.5s infinite; background: #ef4444; }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .wave-bars {
+            display: flex;
+            gap: 4px;
+            height: 32px;
+            align-items: flex-end;
+            margin-top: 5px;
+        }
+        .wave-bars span {
+            width: 4px;
+            background: linear-gradient(180deg, #4f46e5, #a78bfa);
+            border-radius: 2px;
+            opacity: 0.5;
+            transition: height 0.2s;
+            height: 6px;
+        }
+        .wave-bars.active span {
+            opacity: 1;
+            animation: wave 0.7s ease-in-out infinite alternate;
+        }
+        .wave-bars.active span:nth-child(2) { animation-delay: 0.15s; }
+        .wave-bars.active span:nth-child(3) { animation-delay: 0.3s; }
+        .wave-bars.active span:nth-child(4) { animation-delay: 0.45s; }
+        .wave-bars.active span:nth-child(5) { animation-delay: 0.6s; }
+        @keyframes wave {
+            0% { height: 6px; }
+            100% { height: 32px; }
+        }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        /* ===== RESULTADOS ESTUDIANTE ===== */
+        .results-container { display: none; animation: fadeSlide 0.5s ease; }
+        .results-container.show { display: block; }
+        .score-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 12px 40px rgba(79, 70, 229, 0.4);
+            border: 4px solid rgba(255, 255, 255, 0.1);
+        }
+        .skill-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            border: 1px solid #2d4b7c;
+        }
+        .skill-table th {
+            background: rgba(79, 70, 229, 0.2);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #93bbfc;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+        .skill-table td { padding: 1rem; border-bottom: 1px solid rgba(59, 130, 246, 0.08); }
+
+        /* ===== PANEL DOCENTE ===== */
+        .panel-docente {
+            background: rgba(20, 34, 60, 0.7);
+            backdrop-filter: blur(6px);
+            border: 1px solid #1e3a5f;
+            border-radius: 24px;
+            padding: 24px;
+            margin: 30px auto;
+            max-width: 1100px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+        }
+        .panel-docente h2 {
+            color: #93bbfc;
+            font-size: 22px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+            padding-bottom: 12px;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .kpi-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #2d4b7c;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+        .kpi-card .valor {
+            font-size: 28px;
+            font-weight: 800;
+            color: #60a5fa;
+        }
+        .kpi-card .etiqueta {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+        .filtros {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .filtros select, .filtros input {
+            padding: 8px 12px;
+            border: 1px solid #1e3a5f;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #0f172a;
+            color: #e8edf5;
+        }
+        .tabla-wrap {
+            overflow-x: auto;
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 12px;
+            border: 1px solid #1e3a5f;
+        }
+        .tabla-wrap table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .tabla-wrap th {
+            background: #1e293b;
+            color: #93bbfc;
+            padding: 10px 12px;
+            text-align: left;
+            white-space: nowrap;
+        }
+        .tabla-wrap td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #1e3a5f;
+            vertical-align: middle;
+            color: #e2e8f0;
+        }
+        .tabla-wrap tr:hover td { background: rgba(79, 70, 229, 0.1); }
+        .calificacion-badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 11px;
+            color: #fff;
+            margin-left: 4px;
+        }
+        .calif-bajo { background: #c0392b; }
+        .calif-basico { background: #e67e22; }
+        .calif-alto { background: #2980b9; }
+        .calif-superior { background: #27ae60; }
+        .nivel-badge {
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 13px;
+            color: #fff;
+        }
+        .nivel-1 { background: #c0392b; }
+        .nivel-2 { background: #e67e22; }
+        .nivel-3 { background: #2980b9; }
+        .nivel-4 { background: #27ae60; }
+        .estado-badge {
+            display: inline-block;
+            padding: 3px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 11px;
+            color: #fff;
+        }
+        .estado-normal { background: #27ae60; }
+        .estado-amones { background: #e67e22; }
+        .estado-bloq { background: #c0392b; }
+
+        /* ===== MODALES PARA DETALLE E INFORME ===== */
+        .modal-content-wide {
+            max-width: 700px;
+        }
+        .detalle-tabla {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .detalle-tabla th {
+            background: #1e293b;
+            color: #93bbfc;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        .detalle-tabla td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #1e3a5f;
+        }
+        .detalle-tabla .correcta { color: #10b981; font-weight: bold; }
+        .detalle-tabla .incorrecta { color: #f87171; font-weight: bold; }
+
+        /* ===== CRÉDITOS ===== */
+        .creditos-premium {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(145deg, #0f1a2f, #1a2744);
+            border-top: 4px solid #4f46e5;
+            border-radius: 24px;
+            color: #cbd5e1;
+        }
+        .creditos-premium h3 {
+            color: #93bbfc;
+            font-size: 18px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+        .creditos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .creditos-grid strong { color: #e2e8f0; }
+
+        /* ===== OFFLINE BADGE Y DESCARGA ===== */
+        .offline-badge {
+            background: #10b981;
+            color: #0b1120;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+        .download-section {
+            background: rgba(16, 185, 129, 0.08);
+            border: 2px solid #10b981;
+            border-radius: 24px;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0 1rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+        .download-section .info { flex: 1; }
+        .download-section .info h3 { font-size: 1.2rem; font-weight: 700; color: #10b981; }
+        .download-section .info p { color: #94a3b8; font-size: 0.9rem; margin-top: 0.2rem; }
+        .btn-download-offline {
+            background: #10b981;
+            color: #0b1120;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            white-space: nowrap;
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+        }
+        .btn-download-offline:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(16, 185, 129, 0.5);
+            background: #059669;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .header-grid { flex-direction: column; align-items: stretch; }
+            .header-meta { justify-content: center; }
+            .action-bar { flex-direction: column; align-items: stretch; }
+            .btn { width: 100%; }
+            .speak-item { padding: 1rem; }
+            .speak-controls { justify-content: center; }
+            .speak-controls button { flex: 1; justify-content: center; }
+            .section-card { padding: 1.2rem; }
+            .main-container { padding: 0 0.5rem; }
+            .download-section { flex-direction: column; text-align: center; }
+            .btn-download-offline { width: 100%; justify-content: center; }
+            .dashboard-inicio { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .header-title h1 { font-size: 1.4rem; }
+            .header-meta { flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem 0.8rem; }
+            .meta-item .value { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== MODAL GENERAL ===== -->
+    <div id="customModal" class="modal-overlay">
+        <div class="modal-content">
+            <div id="modalIcon" class="modal-icon">ℹ️</div>
+            <h3 id="modalTitle" class="modal-title">Atención</h3>
+            <p id="modalMessage" class="modal-message">Mensaje...</p>
+            <div class="modal-actions">
+                <button id="modalBtnCancel" class="btn btn-outline hidden" onclick="closeModal()">Cancelar</button>
+                <button id="modalBtnConfirm" class="btn btn-primary" onclick="closeModal()">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL ACTA DE COMPROMISO ACADÉMICO ===== -->
+    <div class="modal-overlay" id="actaModal">
+        <div class="modal-content modal-content-acta">
+            <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:0.5rem;">
+                <span style="font-size:2rem;">📜</span>
+                <h2 style="color:#93bbfc; font-size:1.5rem; font-weight:700;">Acta de Compromiso Académico</h2>
+            </div>
+            <p style="color:#94a3b8; font-size:0.9rem; margin-bottom:1.2rem; border-bottom:1px solid rgba(59,130,246,0.2); padding-bottom:0.8rem;">
+                Módulo 3: Places & Directions · UNAD PIC-ET
+            </p>
+            <div class="acta-texto">
+                <p style="margin-bottom:0.8rem;"><strong>Estimado(a) estudiante,</strong></p>
+                <p style="margin-bottom:0.8rem;">
+                    Al iniciar esta evaluación, te comprometes a:
+                </p>
+                <ul style="list-style:none; padding:0; margin:0 0 0.8rem 0;">
+                    <li style="padding:0.3rem 0; padding-left:1.8rem; position:relative;">✓ <span style="position:absolute; left:0;">•</span> Realizar la actividad de forma <strong>autónoma e individual</strong>, sin ayuda de terceros.</li>
+                    <li style="padding:0.3rem 0; padding-left:1.8rem; position:relative;">✓ <span style="position:absolute; left:0;">•</span> No utilizar materiales no autorizados (apuntes, internet, IA, etc.).</li>
+                    <li style="padding:0.3rem 0; padding-left:1.8rem; position:relative;">✓ <span style="position:absolute; left:0;">•</span> Mantener el <strong>foco</strong> en la ventana del navegador durante toda la prueba.</li>
+                    <li style="padding:0.3rem 0; padding-left:1.8rem; position:relative;">✓ <span style="position:absolute; left:0;">•</span> No copiar, pegar ni usar herramientas de desarrollo (F12/DevTools).</li>
+                </ul>
+                <p style="margin-bottom:0.5rem; color:#facc15; font-weight:500;">
+                    ⚠️ <strong>Consecuencias:</strong>
+                </p>
+                <ul style="list-style:none; padding:0; margin:0;">
+                    <li style="padding:0.2rem 0; padding-left:1.8rem; position:relative; color:#cbd5e1;">• Cada incidente (pérdida de foco, copia/pega, F12) se registra automáticamente.</li>
+                    <li style="padding:0.2rem 0; padding-left:1.8rem; position:relative; color:#cbd5e1;">• Cada incidente <strong>penaliza 0.1 décimas</strong> sobre la nota final (escala 0–5).</li>
+                    <li style="padding:0.2rem 0; padding-left:1.8rem; position:relative; color:#f87171; font-weight:600;">• Al superar <strong>3 incidentes</strong>, la prueba se bloquea automáticamente.</li>
+                </ul>
+                <p style="margin-top:0.8rem; font-style:italic; color:#94a3b8; font-size:0.9rem;">
+                    Al aceptar, declaras haber leído y comprendido este compromiso.
+                </p>
+            </div>
+            <div class="acta-check">
+                <input type="checkbox" id="actaCheck" onchange="toggleActaBtn()">
+                <label for="actaCheck">Acepto los términos y condiciones del Acta de Compromiso Académico.</label>
+            </div>
+            <button class="btn-aceptar-acta" id="actaBtn" onclick="aceptarActa()">✅ Aceptar y comenzar evaluación</button>
+        </div>
+    </div>
+
+    <!-- ===== MODAL BLOQUEO POR INCIDENTES ===== -->
+    <div class="modal-overlay" id="bloqueoModal">
+        <div class="modal-content modal-content-bloqueo">
+            <div style="font-size:3rem; margin-bottom:0.8rem;">🚫</div>
+            <h3 class="modal-title" style="color:#f87171;">Prueba Bloqueada</h3>
+            <p class="modal-message" id="bloqueoMensaje">
+                Has superado el límite de <strong>3 incidentes</strong>.<br>
+                La evaluación ha sido bloqueada automáticamente.<br><br>
+                <span style="color:#94a3b8; font-size:0.9rem;">Por favor, comunícate con tu docente.</span>
+            </p>
+            <div class="modal-actions">
+                <button class="btn btn-danger" onclick="cerrarBloqueo()">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODALES PARA PANEL DOCENTE ===== -->
+    <div class="modal-overlay" id="modalInformeDocente">
+        <div class="modal-content modal-content-wide">
+            <button class="btn btn-outline" style="position:absolute; top:12px; right:20px; padding:4px 12px;" onclick="cerrarModalInforme()">×</button>
+            <h3 id="modalInformeTitulo" style="color:#93bbfc; margin-bottom:16px;">Informe</h3>
+            <div id="modalInformeContenido" style="font-size:15px; line-height:1.7; color:#e2e8f0;"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalDetalle">
+        <div class="modal-content modal-content-wide">
+            <button class="btn btn-outline" style="position:absolute; top:12px; right:20px; padding:4px 12px;" onclick="cerrarModalDetalle()">×</button>
+            <h3 id="modalDetalleTitulo" style="color:#93bbfc; margin-bottom:16px;">Detalle de respuestas</h3>
+            <div id="modalDetalleContenido" style="font-size:14px; line-height:1.6; color:#e2e8f0;"></div>
+        </div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="institutional-header">
+        <div class="header-grid">
+            <div class="header-brand">
+                <div class="unad-logo-text">UNAD</div>
+                <div class="header-title">
+                    <h1>OVA Premium · Módulo 03: Places & Directions</h1>
+                    <div class="sub">Universidad Nacional Abierta y a Distancia · PIC-ET <span class="offline-badge">📡 Offline</span></div>
+                </div>
+            </div>
+            <div class="header-meta">
+                <div class="meta-item"><div class="label">Nivel</div><div class="value">A1.1</div></div>
+                <div class="meta-item"><div class="label">Puntaje Máx</div><div class="value">100</div></div>
+                <div class="meta-item"><div class="label">Tiempo</div><div class="value" id="timerDisplay">60:00</div></div>
+                <div class="meta-item"><div class="label">Sede</div><div class="value" style="font-size:0.75rem; margin-top:0.2rem;">Valle del Guamuez</div></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== DASHBOARD DE INICIO (Registro Estudiante + Acceso Docente) ===== -->
+    <div id="inicioDashboard" class="dashboard-inicio">
+        <!-- Columna Estudiante -->
+        <div class="col-estudiante">
+            <h2>📝 Registro del Estudiante</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nombres y apellidos</label>
+                    <input type="text" id="nombre" placeholder="Ej: María Pérez" required>
+                </div>
+                <div class="form-group">
+                    <label>Institución</label>
+                    <select id="institucion">
+                        <option value="IE LA LIBERTAD">IE LA LIBERTAD</option>
+                        <option value="IE. LA LIBERTAD LA NOCTURNA">IE. LA LIBERTAD LA NOCTURNA</option>
+                        <option value="IERJAS- EL PLACER">IERJAS- EL PLACER</option>
+                        <option value="IER. EL CAIRO">IER. EL CAIRO</option>
+                        <option value="IE. VALLE DEL GUAMUEZ">IE. VALLE DEL GUAMUEZ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Grado</label>
+                    <select id="grado">
+                        <option value="10-1">10-1</option>
+                        <option value="10-2">10-2</option>
+                        <option value="10-3">10-3</option>
+                        <option value="10-4">10-4</option>
+                        <option value="11-1">11-1</option>
+                        <option value="11-2">11-2</option>
+                        <option value="11-3">11-3</option>
+                        <option value="11-4">11-4</option>
+                        <option value="11-5">11-5</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Género</label>
+                    <select id="genero">
+                        <option value="Masculino">Masculino</option>
+                        <option value="Femenino">Femenino</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tipo de ID</label>
+                    <select id="tipoId">
+                        <option value="CC">Cédula de Ciudadanía</option>
+                        <option value="TI">Tarjeta de Identidad</option>
+                        <option value="CE">Cédula de Extranjería</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Número de documento</label>
+                    <input type="text" id="documento" placeholder="Ej: 123456789">
+                </div>
+            </div>
+            <button class="btn btn-orange btn-block" id="btnIniciar" onclick="iniciarConActa()">▶ Iniciar Actividad Supervisada</button>
+        </div>
+
+        <!-- Columna Docente -->
+        <div class="col-docente">
+            <h2>🔐 Acceso Docente</h2>
+            <p style="font-size:14px; color:#94a3b8; margin-bottom:16px;">Ingresa tus datos institucionales para acceder al panel de seguimiento.</p>
+            <div class="form-group" style="margin-bottom:12px;">
+                <label>Nombre del Docente</label>
+                <input type="text" id="docenteNombre" placeholder="Ej: Carlos Gómez">
+            </div>
+            <div class="form-group" style="margin-bottom:12px;">
+                <label>Correo Institucional</label>
+                <input type="email" id="docenteCorreo" placeholder="ejemplo@unad.edu.co" pattern=".+@unad\.edu\.co$">
+            </div>
+            <div class="form-group" style="margin-bottom:20px;">
+                <label>Contraseña</label>
+                <input type="password" id="inputPwd" placeholder="********">
+            </div>
+            <button class="btn btn-primary btn-block" onclick="verificarLogin()">Ingresar al Panel de Supervisión</button>
+        </div>
+    </div>
+
+    <!-- ===== PROGRESS (se muestra solo durante la prueba) ===== -->
+    <section class="progress-section" id="progressSection" style="display:none;">
+        <div class="progress-stats">
+            <div class="stat"><span>📝</span> Respondidas <span class="num" id="answeredCount">0</span>/30</div>
+            <div class="stat"><span>🎯</span> Aciertos <span class="num" id="correctCount">0</span></div>
+            <div class="stat"><span>❤️</span> <span class="num" id="livesDisplay">❤️❤️❤️</span></div>
+            <!-- INCIDENTES -->
+            <div class="stat" id="incidentStat"><span>⚠️</span> Incidentes <span class="num incidentes" id="incidentCount">0</span>/3</div>
+        </div>
+        <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+        </div>
+    </section>
+
+    <!-- ===== CONTENIDO DE LA PRUEBA (oculto inicialmente) ===== -->
+    <main class="main-container" id="testContainer" style="display:none;">
+        <!-- SECCIÓN 1: LISTENING -->
+        <section class="section-card">
+            <div class="section-title"><span>🎧</span><span>Comprensión Auditiva · 10 preguntas</span></div>
+            <p class="text-slate-400 mb-6">Escucha los diálogos sobre direcciones y lugares, y selecciona la respuesta correcta.</p>
+            <div id="listeningQuestions"></div>
+        </section>
+
+        <!-- SECCIÓN 2: READING -->
+        <section class="section-card">
+            <div class="section-title"><span>📖</span><span>Comprensión Lectora · 10 preguntas</span></div>
+            <p class="text-slate-400 mb-6">Lee los textos sobre ubicaciones y responde las preguntas.</p>
+            <div id="readingQuestions"></div>
+        </section>
+
+        <!-- SECCIÓN 3: GRAMMAR -->
+        <section class="section-card">
+            <div class="section-title"><span>✏️</span><span>Gramática y Vocabulario · 10 preguntas</span></div>
+            <p class="text-slate-400 mb-6">Elige la opción correcta para cada enunciado sobre preposiciones y direcciones.</p>
+            <div id="grammarQuestions"></div>
+        </section>
+
+        <!-- SECCIÓN 4: SPEAKING (Linking C+V) -->
+        <section class="section-card">
+            <div class="section-title"><span>🗣️</span><span>Práctica de Expresión Oral · Encadenamiento (Linking)</span></div>
+            <p class="text-slate-400 mb-6">Escucha el modelo, observa las palabras desordenadas y haz clic en ellas en el orden correcto para formar la frase. Practica la unión Consonante+Vocal.</p>
+            <div id="speakingContainer"></div>
+            <div class="speak-progress" id="speakProgress"></div>
+        </section>
+
+        <!-- SECCIÓN 5: WRITING -->
+        <section class="section-card">
+            <div class="section-title"><span>✍️</span><span>Práctica de Expresión Escrita</span></div>
+            <p class="text-slate-400 mb-6">Ordena las palabras para formar oraciones correctas sobre direcciones y lugares.</p>
+            <div id="writingContainer"></div>
+        </section>
+
+        <!-- DESCARGA OFFLINE -->
+        <div class="download-section">
+            <div class="info">
+                <h3>📥 Descarga este OVA para usarlo sin Internet</h3>
+                <p>Comparte este archivo HTML con tus estudiantes. Funciona completamente offline en cualquier navegador.</p>
+            </div>
+            <button class="btn-download-offline" onclick="downloadOfflineOVA()">⬇️ Descargar OVA (Offline)</button>
+        </div>
+
+        <!-- CONTROLES INFERIORES -->
+        <div class="action-bar">
+            <button class="btn btn-primary" onclick="submitTestBtn()">📨 Enviar Evaluación</button>
+            <button class="btn btn-secondary" onclick="confirmClearAll()">🗑️ Limpiar respuestas</button>
+            <button class="btn btn-outline" onclick="downloadResults()">⬇️ Descargar resultados</button>
+        </div>
+    </main>
+
+    <!-- ===== RESULTADOS DEL ESTUDIANTE ===== -->
+    <main class="main-container results-container" id="resultsContainer">
+        <div class="section-card">
+            <div class="text-center py-8">
+                <h2 class="text-4xl font-bold text-blue-400 mb-4">🏆 Resultados</h2>
+                <div class="score-circle">
+                    <div class="text-5xl font-extrabold text-white leading-none" id="finalPct">0%</div>
+                    <div class="text-xs text-blue-200 uppercase tracking-wider mt-1">Puntuación final</div>
+                </div>
+                <div class="text-2xl font-bold mt-4" id="finalGrade">Nota: 0.0</div>
+                <p id="resultStudentInfo" class="text-slate-400 mt-2"></p>
+                <div id="penaltyDisplay" class="mt-2 text-sm" style="color:#facc15;"></div>
+            </div>
+
+            <table class="skill-table">
+                <thead>
+                    <tr><th>Habilidad</th><th>Puntaje</th><th>%</th><th>Nivel</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-medium">🎧 Listening</td>
+                        <td class="font-bold text-blue-400" id="skListening">0/10</td>
+                        <td class="font-semibold" id="skListeningPct">0%</td>
+                        <td class="font-semibold" id="skListeningLevel">—</td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">📖 Reading</td>
+                        <td class="font-bold text-blue-400" id="skReading">0/10</td>
+                        <td class="font-semibold" id="skReadingPct">0%</td>
+                        <td class="font-semibold" id="skReadingLevel">—</td>
+                    </tr>
+                    <tr>
+                        <td class="font-medium">✏️ Grammar & Vocab</td>
+                        <td class="font-bold text-blue-400" id="skGrammar">0/10</td>
+                        <td class="font-semibold" id="skGrammarPct">0%</td>
+                        <td class="font-semibold" id="skGrammarLevel">—</td>
+                    </tr>
+                    <tr class="bg-indigo-900/20">
+                        <td class="font-bold text-white">🏆 Promedio Ponderado</td>
+                        <td class="font-bold text-blue-400" id="skFinal">0/100</td>
+                        <td class="font-bold text-white" id="skFinalPct">0%</td>
+                        <td class="font-bold text-white" id="skFinalLevel">—</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="bg-slate-800/50 border border-indigo-500/30 rounded-2xl p-6 my-6" id="feedbackText"></div>
+
+            <div class="action-bar mt-8">
+                <button class="btn btn-success bg-gradient-to-r from-emerald-500 to-emerald-600 text-white border-none" onclick="restartTest()">🔄 Intentar de nuevo</button>
+                <button class="btn btn-primary" onclick="goToNext()">➡️ Siguiente módulo</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== PANEL DOCENTE (oculto inicialmente) ===== -->
+    <div id="panelDocente" class="panel-docente" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h2>📊 Panel de Control Docente – Módulo Places & Directions</h2>
+            <button class="btn btn-outline" style="padding:6px 16px; font-size:14px;" onclick="cerrarPanelDocente()">← Salir</button>
+        </div>
+
+        <div class="filtros">
+            <select id="filtroInstitucion" onchange="renderizarPanel()">
+                <option value="">Todas las instituciones</option>
+                <option value="IE LA LIBERTAD">IE LA LIBERTAD</option>
+                <option value="IE. LA LIBERTAD LA NOCTURNA">IE. LA LIBERTAD LA NOCTURNA</option>
+                <option value="IERJAS- EL PLACER">IERJAS- EL PLACER</option>
+                <option value="IER. EL CAIRO">IER. EL CAIRO</option>
+                <option value="IE. VALLE DEL GUAMUEZ">IE. VALLE DEL GUAMUEZ</option>
+            </select>
+            <select id="filtroGrado" onchange="renderizarPanel()">
+                <option value="">Todos los grados</option>
+                <option value="10-1">10-1</option>
+                <option value="10-2">10-2</option>
+                <option value="10-3">10-3</option>
+                <option value="10-4">10-4</option>
+                <option value="11-1">11-1</option>
+                <option value="11-2">11-2</option>
+                <option value="11-3">11-3</option>
+                <option value="11-4">11-4</option>
+                <option value="11-5">11-5</option>
+            </select>
+            <select id="filtroGenero" onchange="renderizarPanel()">
+                <option value="">Todos los géneros</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+            </select>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="tabla-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Estudiante</th>
+                        <th>Institución</th>
+                        <th>Grado</th>
+                        <th>Listening</th>
+                        <th>Reading</th>
+                        <th>Grammar</th>
+                        <th>Promedio</th>
+                        <th>Nivel</th>
+                        <th>Incidentes</th>
+                        <th>Penalización</th>
+                        <th>Estado</th>
+                        <th>Informe</th>
+                        <th>Detalle</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyResultados"></tbody>
+            </table>
+        </div>
+        <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn btn-orange" onclick="exportarCSV()">⬇ Exportar a Excel (CSV)</button>
+            <button class="btn btn-outline" onclick="exportarJSON()">⬇ Exportar JSON</button>
+            <button class="btn btn-outline" onclick="limpiarDatos()" style="margin-left:auto;">🗑 Borrar todos los datos</button>
+        </div>
+    </div>
+
+    <!-- ===== CRÉDITOS ===== -->
+    <div class="creditos-premium" style="max-width:1100px; margin:40px auto; padding:30px;">
+        <h3>Créditos Institucionales</h3>
+        <div class="creditos-grid">
+            <div>
+                <strong>UNAD:</strong> Universidad Nacional Abierta y a Distancia<br>
+                <strong>VIDER:</strong> Vicerrectoría de Inclusión Social para el Desarrollo Regional y Proyección Comunitaria<br>
+                <strong>PAEBM:</strong> Programa de Alfabetización, Educación Básica y Media para Jóvenes y Adultos<br>
+                <strong>SISSU:</strong> Sistema de Servicio Social Unadista<br>
+                <strong>SINEP:</strong> El Sistema Nacional de Educación Permanente<br>
+                <strong>PIC-ET:</strong> Plan Integral de Cobertura con Enfoque Integral
+            </div>
+            <div style="background:rgba(79,70,229,0.1); padding:20px; border-radius:12px; border-left:4px solid #4f46e5;">
+                <div style="font-size:16px; margin-bottom:8px; color:#93bbfc; font-weight:bold;">Ficha Técnica de Creación</div>
+                <strong>Docente Diseñador:</strong> Stiven Eduardo T. Bermúdez<br>
+                <em>Licenciado En Lengua Castellana</em><br>
+                <strong>Sede:</strong> UDR-ZONA SUR Valle del Guamuez<br>
+                <strong>Año de Implementación:</strong> 2026
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  SISTEMA DE MODALES (heredado)
+        // ============================================================
+        let modalConfirmCallback = null;
+        const modal = document.getElementById('customModal');
+        const mTitle = document.getElementById('modalTitle');
+        const mMsg = document.getElementById('modalMessage');
+        const mIcon = document.getElementById('modalIcon');
+        const btnCancel = document.getElementById('modalBtnCancel');
+        const btnConfirm = document.getElementById('modalBtnConfirm');
+
+        function showModal({ title, message, type = 'info', confirmText = 'Aceptar', cancelText = 'Cancelar', onConfirm = null }) {
+            mTitle.textContent = title;
+            mMsg.textContent = message;
+            btnConfirm.textContent = confirmText;
+            mIcon.textContent = (type === 'warning' || type === 'confirm') ? '⚠️' : (type === 'success' ? '✅' : 'ℹ️');
+            if (type === 'confirm') {
+                btnCancel.classList.remove('hidden');
+                btnCancel.textContent = cancelText;
+            } else {
+                btnCancel.classList.add('hidden');
+            }
+            modalConfirmCallback = onConfirm;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+        }
+        btnConfirm.addEventListener('click', () => {
+            if (modalConfirmCallback) modalConfirmCallback();
+            closeModal();
+        });
+
+        // ============================================================
+        //  SISTEMA DE INCIDENTES Y ACTA DE COMPROMISO
+        // ============================================================
+
+        // --- Estado de incidentes ---
+        const incidentState = {
+            count: 0,
+            max: 3,
+            records: [], // {tipo, timestamp}
+            locked: false,
+            actaAceptada: false
+        };
+
+        // --- Funciones del Acta ---
+        function iniciarConActa() {
+            const nombre = document.getElementById('nombre').value.trim();
+            const documento = document.getElementById('documento').value.trim();
+            if (!nombre || !documento) {
+                showModal({ title: 'Campos Requeridos', message: 'Por favor, ingresa tu nombre y número de documento para comenzar.',
+                    type: 'warning' });
+                return;
+            }
+            document.getElementById('actaModal').classList.add('active');
+            document.getElementById('actaCheck').checked = false;
+            document.getElementById('actaBtn').classList.remove('enabled');
+        }
+
+        function toggleActaBtn() {
+            const check = document.getElementById('actaCheck');
+            const btn = document.getElementById('actaBtn');
+            if (check.checked) {
+                btn.classList.add('enabled');
+            } else {
+                btn.classList.remove('enabled');
+            }
+        }
+
+        function aceptarActa() {
+            const check = document.getElementById('actaCheck');
+            if (!check.checked) return;
+            incidentState.actaAceptada = true;
+            document.getElementById('actaModal').classList.remove('active');
+            iniciarPrueba();
+        }
+
+        // --- Detección de incidentes ---
+        function setupIncidentDetection() {
+            let focusLost = false;
+            window.addEventListener('blur', function() {
+                if (!incidentState.actaAceptada || state.submitted || incidentState.locked) return;
+                if (focusLost) return;
+                focusLost = true;
+                registrarIncidente('pérdida de foco');
+                setTimeout(() => { focusLost = false; }, 5000);
+            });
+
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden) {
+                    if (!incidentState.actaAceptada || state.submitted || incidentState.locked) return;
+                    registrarIncidente('cambio de pestaña');
+                }
+            });
+
+            document.addEventListener('copy', function(e) {
+                if (!incidentState.actaAceptada || state.submitted || incidentState.locked) return;
+                registrarIncidente('copia');
+            });
+
+            document.addEventListener('paste', function(e) {
+                if (!incidentState.actaAceptada || state.submitted || incidentState.locked) return;
+                registrarIncidente('pegado');
+            });
+
+            document.addEventListener('cut', function(e) {
+                if (!incidentState.actaAceptada || state.submitted || incidentState.locked) return;
+                registrarIncidente('corte');
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase()))) {
+                    e.preventDefault();
+                    if (!incidentState.actaAceptada || state.submitted || incidentState.locked) return;
+                    registrarIncidente('intento de DevTools');
+                }
+            });
+
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                if (!incidentState.actaAceptada || state.submitted || incidentState.locked) return;
+                registrarIncidente('clic derecho');
+            });
+        }
+
+        function registrarIncidente(tipo) {
+            if (incidentState.locked || state.submitted) return;
+            if (incidentState.count >= incidentState.max) return;
+
+            incidentState.count++;
+            incidentState.records.push({
+                tipo: tipo,
+                timestamp: new Date().toISOString()
+            });
+
+            updateIncidentDisplay();
+
+            try {
+                sessionStorage.setItem('incidentState', JSON.stringify({
+                    count: incidentState.count,
+                    records: incidentState.records,
+                    locked: incidentState.locked
+                }));
+            } catch (e) {}
+
+            if (incidentState.count >= incidentState.max) {
+                bloquearPrueba();
+            } else {
+                const remaining = incidentState.max - incidentState.count;
+                showModal({
+                    title: '⚠️ Incidente registrado',
+                    message: `Se ha detectado: ${tipo}.\nLlevas ${incidentState.count} de ${incidentState.max} incidentes.\nTe quedan ${remaining} antes del bloqueo.`,
+                    type: 'warning',
+                    confirmText: 'Entendido'
+                });
+            }
+        }
+
+        function bloquearPrueba() {
+            incidentState.locked = true;
+            document.getElementById('bloqueoModal').classList.add('active');
+            document.querySelectorAll('#testContainer input, #testContainer button, #testContainer .word-chip, #testContainer .option-item')
+                .forEach(el => {
+                    el.disabled = true;
+                    el.style.pointerEvents = 'none';
+                    el.style.opacity = '0.5';
+                });
+            try {
+                sessionStorage.setItem('incidentState', JSON.stringify({
+                    count: incidentState.count,
+                    records: incidentState.records,
+                    locked: true
+                }));
+            } catch (e) {}
+            updateIncidentDisplay();
+        }
+
+        function cerrarBloqueo() {
+            document.getElementById('bloqueoModal').classList.remove('active');
+        }
+
+        function updateIncidentDisplay() {
+            const el = document.getElementById('incidentCount');
+            if (el) {
+                el.textContent = incidentState.count;
+                if (incidentState.count >= incidentState.max) {
+                    el.classList.add('danger');
+                } else {
+                    el.classList.remove('danger');
+                }
+            }
+            const stat = document.getElementById('incidentStat');
+            if (stat) {
+                if (incidentState.count >= incidentState.max) {
+                    stat.style.color = '#ef4444';
+                } else if (incidentState.count > 0) {
+                    stat.style.color = '#facc15';
+                } else {
+                    stat.style.color = '';
+                }
+            }
+        }
+
+        function loadIncidentState() {
+            try {
+                const saved = sessionStorage.getItem('incidentState');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    incidentState.count = parsed.count || 0;
+                    incidentState.records = parsed.records || [];
+                    incidentState.locked = parsed.locked || false;
+                    if (incidentState.locked) {
+                        setTimeout(() => {
+                            bloquearPrueba();
+                            document.getElementById('bloqueoModal').classList.add('active');
+                        }, 500);
+                    }
+                    updateIncidentDisplay();
+                }
+            } catch (e) {}
+        }
+
+        function calcularPenalizacion(incidentes) {
+            return Math.min(incidentes * 0.1, 0.3);
+        }
+
+        // ============================================================
+        //  DATOS DE PREGUNTAS (Listening, Reading, Grammar) – Módulo 3
+        // ============================================================
+        const listeningData = [
+            { text: 'Diálogo 1: En la calle', script: 'Tourist: "Excuse me, where is the bank?" Local: "It is next to the supermarket."',
+                question: '¿Dónde está el banco?', options: ['Al lado del supermercado', 'Frente al supermercado',
+                    'Detrás del supermercado', 'Lejos del supermercado'
+                ], correct: 0 },
+            { text: 'Diálogo 2: En el CEAD', script: 'Student: "How do I get to the library?" Tutor: "Turn left at the entrance."',
+                question: '¿Qué debe hacer el estudiante?', options: ['Girar a la derecha', 'Girar a la izquierda',
+                    'Ir derecho', 'Volver atrás'
+                ], correct: 1 },
+            { text: 'Diálogo 3: En el parque', script: 'Friend: "Is the museum near here?" You: "Yes, it is across from the church."',
+                question: '¿Dónde está el museo?', options: ['Al lado de la iglesia', 'Frente a la iglesia',
+                    'Detrás de la iglesia', 'Dentro de la iglesia'
+                ], correct: 1 },
+            { text: 'Diálogo 4: En la universidad', script: 'Tutor: "Where is the cafeteria?" Student: "It is between the library and the lab."',
+                question: '¿Dónde está la cafetería?', options: ['Al lado de la biblioteca',
+                    'Entre la biblioteca y el laboratorio', 'Frente al laboratorio', 'Detrás de la biblioteca'
+                ], correct: 1 },
+            { text: 'Diálogo 5: En el pueblo', script: 'Driver: "Is the hospital far?" Passenger: "No, it is in front of the school."',
+                question: '¿Dónde está el hospital?', options: ['Detrás de la escuela', 'Frente a la escuela',
+                    'Al lado de la escuela', 'Lejos de la escuela'
+                ], correct: 1 },
+            { text: 'Diálogo 6: En la tienda', script: 'Clerk: "The pharmacy is on the corner." Customer: "Thank you."',
+                question: '¿Dónde está la farmacia?', options: ['En la esquina', 'En la calle principal',
+                    'Al lado del banco', 'Frente al parque'
+                ], correct: 0 },
+            { text: 'Diálogo 7: En el campus', script: 'Visitor: "Where is the administration office?" Student: "Go straight ahead, it is next to the auditorium."',
+                question: '¿Qué debe hacer el visitante?', options: ['Girar a la izquierda', 'Ir derecho',
+                    'Girar a la derecha', 'Regresar'
+                ], correct: 1 },
+            { text: 'Diálogo 8: En el centro', script: 'Tourist: "Excuse me, is there a hotel near here?" Local: "Yes, it is across from the park."',
+                question: '¿Dónde está el hotel?', options: ['Al lado del parque', 'Frente al parque',
+                    'Detrás del parque', 'Dentro del parque'
+                ], correct: 1 },
+            { text: 'Diálogo 9: En el bus', script: 'Passenger: "Is this the stop for the museum?" Driver: "Yes, get off at the next stop."',
+                question: '¿Dónde debe bajarse el pasajero?', options: ['En la parada actual', 'En la siguiente parada',
+                    'Al final del recorrido', 'En la parada anterior'
+                ], correct: 1 },
+            { text: 'Diálogo 10: En la casa', script: 'Son: "Mom, where are the keys?" Mom: "They are on the table, next to the lamp."',
+                question: '¿Dónde están las llaves?', options: ['Debajo de la lámpara', 'Al lado de la lámpara',
+                    'Encima de la lámpara', 'Detrás de la lámpara'
+                ], correct: 1 }
+        ];
+
+        const readingData = [
+            { text: 'The library is next to the cafeteria. The lab is behind the library. The park is across from the school.',
+                question: '¿Dónde está el laboratorio?', options: ['Al lado de la cafetería',
+                    'Detrás de la biblioteca', 'Frente al parque', 'Al lado de la escuela'
+                ], correct: 1 },
+            { text: 'Turn left at the traffic light. Go straight for two blocks. The post office is on the right.',
+                question: '¿Qué debe hacer después del semáforo?', options: ['Girar a la derecha',
+                    'Girar a la izquierda', 'Ir derecho', 'Volver atrás'
+                ], correct: 0 },
+            { text: 'The supermarket is between the bank and the pharmacy. The hospital is in front of the supermarket.',
+                question: '¿Dónde está el hospital?', options: ['Detrás del supermercado', 'Frente al supermercado',
+                    'Al lado del banco', 'Entre el banco y la farmacia'
+                ], correct: 1 },
+            { text: 'The bus station is on the corner of 5th Avenue and Main Street. The movie theater is next to the station.',
+                question: '¿Dónde está la estación de buses?', options: ['En la esquina de la 5ta Avenida',
+                    'Al lado del cine', 'Frente al cine', 'Detrás del cine'
+                ], correct: 0 },
+            { text: 'My house is across from the park. The school is between my house and the church.',
+                question: '¿Dónde está la escuela?', options: ['Frente al parque', 'Entre la casa y la iglesia',
+                    'Detrás de la casa', 'Al lado del parque'
+                ], correct: 1 },
+            { text: 'Go straight ahead. Turn right at the second street. The bank is on your left.',
+                question: '¿En qué calle debe girar a la derecha?', options: ['En la primera calle',
+                    'En la segunda calle', 'En la tercera calle', 'No debe girar'
+                ], correct: 1 },
+            { text: 'The restaurant is next to the hotel. The park is across from the restaurant.',
+                question: '¿Dónde está el parque?', options: ['Al lado del hotel', 'Frente al restaurante',
+                    'Detrás del restaurante', 'Al lado del restaurante'
+                ], correct: 1 },
+            { text: 'The museum is between the library and the art gallery. The cafe is in front of the museum.',
+                question: '¿Dónde está la cafetería?', options: ['Detrás del museo', 'Frente al museo',
+                    'Al lado de la biblioteca', 'Entre el museo y la galería'
+                ], correct: 1 },
+            { text: 'Take the first left. Walk to the end of the street. The gym is next to the supermarket.',
+                question: '¿Qué debe hacer al final de la calle?', options: ['Girar a la derecha',
+                    'Girar a la izquierda', 'La tienda está allí', 'El gimnasio está allí'
+                ], correct: 3 },
+            { text: 'The pharmacy is on the corner of Oak Street and Pine Street. The school is across from the pharmacy.',
+                question: '¿Dónde está la escuela?', options: ['En la esquina de Oak y Pine', 'Frente a la farmacia',
+                    'Al lado de la farmacia', 'Detrás de la farmacia'
+                ], correct: 1 }
+        ];
+
+        const grammarData = [
+            { question: 'Completa: "The bank is ___ the supermarket." (al lado del supermercado)',
+                options: ['next to', 'across from', 'between', 'in front of'], correct: 0 },
+            { question: 'Completa: "Turn ___ at the corner." (gira a la izquierda)',
+                options: ['left', 'right', 'straight', 'back'], correct: 0 },
+            { question: 'Completa: "The school is ___ the park." (frente al parque)',
+                options: ['next to', 'across from', 'behind', 'between'], correct: 1 },
+            { question: 'Completa: "The restaurant is ___ the bank and the hotel." (entre el banco y el hotel)',
+                options: ['next to', 'across from', 'between', 'in front of'], correct: 2 },
+            { question: 'Completa: "Go ___ ahead." (ve derecho)', options: ['right', 'left', 'straight',
+                    'back'], correct: 2 },
+            { question: 'Completa: "The hospital is ___ the school." (detrás de la escuela)',
+                options: ['next to', 'across from', 'behind', 'in front of'], correct: 2 },
+            { question: 'Completa: "The pharmacy is ___ the corner." (en la esquina)',
+                options: ['on', 'in', 'at', 'by'], correct: 0 },
+            { question: 'Completa: "Walk to the ___ of the street." (al final de la calle)',
+                options: ['beginning', 'end', 'middle', 'side'], correct: 1 },
+            { question: 'Completa: "The cinema is ___ the station." (al lado de la estación)',
+                options: ['next to', 'across from', 'behind', 'between'], correct: 0 },
+            { question: 'Completa: "Turn right ___ the traffic light." (en el semáforo)',
+                options: ['on', 'at', 'in', 'by'], correct: 1 }
+        ];
+
+        // ============================================================
+        //  SPEAKING – Frases con Linking (C+V)
+        // ============================================================
+        const speakingPhrases = [
+            { phrase: "Turn on the light", phonetic: "/tɜːrn ɒn ðə laɪt/",
+            tips: "Escucha cómo 'Turn on' se une: /tɜːrnɒn/. La n final de 'turn' se enlaza con la o de 'on'." },
+            { phrase: "Walk up the street", phonetic: "/wɔːk ʌp ðə striːt/",
+                tips: "'Walk up' se une: /wɔːkʌp/. La k final se enlaza con la u de 'up'." },
+            { phrase: "Next to it", phonetic: "/nɛkst tuː ɪt/",
+            tips: "'Next to' se une en 'next to it': /nɛkst tʊ ɪt/." },
+            { phrase: "Across from the bank", phonetic: "/əˈkrɒs frəm ðə bæŋk/",
+                tips: "'Across from' se une: /əˈkrɒs frəm/." },
+            { phrase: "In front of the school", phonetic: "/ɪn frʌnt əv ðə skuːl/",
+                tips: "'Front of' se une: /frʌnt əv/." },
+            { phrase: "Turn left at the corner", phonetic: "/tɜːrn lɛft æt ðə ˈkɔːrnər/",
+                tips: "'Turn left' no tiene linking, pero 'left at' se une: /lɛft æt/." },
+            { phrase: "Go straight ahead", phonetic: "/ɡoʊ streɪt əˈhɛd/",
+                tips: "'Straight ahead' se une: /streɪt əˈhɛd/." },
+            { phrase: "It is next to the hospital", phonetic: "/ɪt ɪz nɛkst tə ðə ˈhɑːspɪtəl/",
+                tips: "'Next to' se une: /nɛkst tə/." },
+            { phrase: "The bank is on the corner", phonetic: "/ðə bæŋk ɪz ɒn ðə ˈkɔːrnər/",
+                tips: "'Bank is' se une: /bæŋk ɪz/." },
+            { phrase: "Between the park and the river", phonetic: "/bɪˈtwiːn ðə pɑːrk ænd ðə ˈrɪvər/",
+                tips: "'Park and' se une: /pɑːrk ænd/." }
+        ];
+
+        let speakStatusArray = new Array(speakingPhrases.length).fill(false);
+        let shuffledWordsArray = [];
+
+        // ============================================================
+        //  WRITING (Scramble) – oraciones con preposiciones y direcciones
+        // ============================================================
+        const writingScrambles = [
+            { words: ['The', 'bank', 'is', 'next', 'to', 'the', 'supermarket.'], correct: 'The bank is next to the supermarket.' },
+            { words: ['Turn', 'left', 'at', 'the', 'corner.'], correct: 'Turn left at the corner.' },
+            { words: ['The', 'school', 'is', 'across', 'from', 'the', 'park.'], correct: 'The school is across from the park.' },
+            { words: ['Go', 'straight', 'ahead', 'two', 'blocks.'], correct: 'Go straight ahead two blocks.' },
+            { words: ['The', 'restaurant', 'is', 'between', 'the', 'bank', 'and', 'the', 'hotel.'], correct: 'The restaurant is between the bank and the hotel.' }
+        ];
+
+        let scrambleState = [];
+
+        // ============================================================
+        //  STATE PARA EVALUACIÓN
+        // ============================================================
+        const state = {
+            answers: {},
+            lives: 3,
+            maxLives: 3,
+            startTime: Date.now(),
+            timeLimit: 60 * 60,
+            timeUsed: 0,
+            submitted: false
+        };
+
+        const totalListening = listeningData.length;
+        const totalReading = readingData.length;
+        const totalGrammar = grammarData.length;
+        const totalQuestions = totalListening + totalReading + totalGrammar;
+        let timerInterval;
+        let estudianteActual = null;
+        const STORAGE_KEY = 'ova_places_results';
+
+        // ============================================================
+        //  FUNCIONES DE REGISTRO Y FLUJO
+        // ============================================================
+        function iniciarPrueba() {
+            const nombre = document.getElementById('nombre').value.trim();
+            const institucion = document.getElementById('institucion').value;
+            const grado = document.getElementById('grado').value;
+            const genero = document.getElementById('genero').value;
+            const tipoId = document.getElementById('tipoId').value;
+            const documento = document.getElementById('documento').value.trim();
+
+            if (!nombre || !documento) {
+                showModal({ title: 'Campos Requeridos', message: 'Por favor, ingresa tu nombre y número de documento para comenzar.',
+                    type: 'warning' });
+                return;
+            }
+
+            estudianteActual = { nombre, institucion, grado, genero, tipoId, documento, fecha: new Date().toISOString() };
+
+            document.getElementById('inicioDashboard').style.display = 'none';
+            document.getElementById('progressSection').style.display = 'flex';
+            document.getElementById('testContainer').style.display = 'block';
+
+            renderMultipleChoice('listeningQuestions', listeningData, 'L');
+            renderMultipleChoice('readingQuestions', readingData, 'R');
+            renderMultipleChoice('grammarQuestions', grammarData, 'G');
+            renderSpeaking();
+            initScrambleState();
+            renderWritingUI();
+
+            loadState();
+            loadIncidentState();
+            updateProgress();
+            timerInterval = setInterval(updateTimer, 1000);
+            updateTimer();
+
+            setupIncidentDetection();
+
+            window.addEventListener('beforeunload', () => {
+                saveState();
+                saveSpeakState();
+                try { sessionStorage.setItem('scrambleState', JSON.stringify(scrambleState)); } catch (e) {}
+                try {
+                    sessionStorage.setItem('incidentState', JSON.stringify({
+                        count: incidentState.count,
+                        records: incidentState.records,
+                        locked: incidentState.locked
+                    }));
+                } catch (e) {}
+            });
+        }
+
+        // ============================================================
+        //  FUNCIONES DE RENDERIZADO (heredadas)
+        // ============================================================
+        function renderMultipleChoice(containerId, data, prefix) {
+            let html = '';
+            data.forEach((item, idx) => {
+                const qNum = idx + 1;
+                html += `<div class="question-block" id="${prefix}-${qNum}">
+                    <div class="q-head"><span class="q-number">Q${qNum}</span><span class="q-text">${item.text || item.question}</span></div>`;
+                if (prefix === 'L') {
+                    html += `<div class="audio-player">
+                        <button class="play-btn" onclick="playAudio(${idx})">▶</button>
+                        <div>
+                            <div class="text-xs text-slate-400">Audio</div>
+                            <div class="wave-bars" id="waveL${idx}"><span></span><span></span><span></span><span></span><span></span></div>
+                        </div>
+                    </div>
+                    <div class="q-transcript" id="transcriptL${idx}">${item.script}</div>
+                    <div class="mb-2 text-slate-300 font-medium">${item.question}</div>`;
+                } else if (prefix === 'R') {
+                    html += `<div class="bg-slate-800/60 p-4 rounded-xl mb-4 text-blue-100 border border-slate-700">${item.text}</div>
+                             <div class="mb-2 text-slate-300 font-medium">${item.question}</div>`;
+                }
+                html += `<div class="options-grid">`;
+                item.options.forEach((opt, oi) => {
+                    const letter = String.fromCharCode(65 + oi);
+                    html += `<label class="option-item" onclick="selectOption('${prefix}', ${qNum}, ${oi})">
+                        <input type="radio" name="${prefix}${qNum}" value="${oi}">
+                        <span class="letter">${letter}</span>
+                        <span class="text-white">${opt}</span>
+                    </label>`;
+                });
+                html += `</div>
+                    <div class="feedback-box" id="fb${prefix}${qNum}">
+                        <div class="font-bold fb-title mb-1">Resultado</div>
+                        <div class="fb-detail text-sm"></div>
+                    </div>
+                </div>`;
+            });
+            document.getElementById(containerId).innerHTML = html;
+        }
+
+        function selectOption(section, qNum, value) {
+            if (state.submitted || incidentState.locked) return;
+            const key = section + qNum;
+            state.answers[key] = value;
+            const container = document.querySelector(`input[name="${key}"]`).closest('.options-grid');
+            container.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+            container.querySelector(`input[value="${value}"]`).closest('.option-item').classList.add('selected');
+            updateProgress();
+            saveState();
+        }
+
+        function playAudio(idx) {
+            const item = listeningData[idx];
+            const wave = document.getElementById('waveL' + idx);
+            const btn = wave.closest('.audio-player').querySelector('.play-btn');
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                wave.classList.add('active');
+                btn.classList.add('playing');
+                const utter = new SpeechSynthesisUtterance(item.script);
+                utter.lang = 'en-US';
+                utter.rate = 0.85;
+                utter.onend = () => { wave.classList.remove('active');
+                    btn.classList.remove('playing'); };
+                utter.onerror = () => { wave.classList.remove('active');
+                    btn.classList.remove('playing'); };
+                window.speechSynthesis.speak(utter);
+            } else {
+                document.getElementById('transcriptL' + idx).classList.toggle('show');
+            }
+        }
+
+        // ============================================================
+        //  SPEAKING (heredado)
+        // ============================================================
+        function renderSpeaking() {
+            const container = document.getElementById('speakingContainer');
+            let html = '';
+            speakingPhrases.forEach((item, idx) => {
+                const words = item.phrase.split(' ');
+                const shuffled = [...words].sort(() => Math.random() - 0.5);
+                if (!shuffledWordsArray[idx]) shuffledWordsArray[idx] = shuffled;
+
+                const isCompleted = speakStatusArray[idx];
+                html += `<div class="speak-item ${isCompleted ? 'success' : ''}" id="speak-${idx}">
+                    <div class="header-speak">
+                        <span class="num-title">Frase ${idx+1}</span>
+                        <span class="status ${isCompleted ? 'success' : 'pending'}" id="status-${idx}">${isCompleted ? '✅ Completada' : '⏳ Pendiente'}</span>
+                    </div>
+                    <div class="phonetic-guide">🗣️ <strong>Pronunciación:</strong> ${item.phonetic} &nbsp;|&nbsp; <strong>Consejo:</strong> ${item.tips}</div>
+                    <div style="margin-bottom:0.8rem; display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+                        <button onclick="playModel(${idx})" class="btn-model" style="background:#1e293b; border:1px solid #4f46e5; color:white; padding:0.4rem 1.2rem; border-radius:30px; cursor:pointer; font-weight:500; display:inline-flex; align-items:center; gap:0.4rem;">🔊 Escuchar modelo</button>
+                        <span style="font-size:0.85rem; color:#94a3b8;">(voz lenta y clara)</span>
+                    </div>
+                    <div class="word-bank-speaking" id="bank-speaking-${idx}">`;
+                shuffledWordsArray[idx].forEach((word, wi) => {
+                    const used = isCompleted ? true : false;
+                    html += `<span class="word-chip ${used ? 'used' : ''}" data-idx="${wi}" onclick="selectSpeakingWord(${idx}, ${wi})">${word}</span>`;
+                });
+                html += `</div>
+                    <div class="answer-area-speaking" id="answer-speaking-${idx}">`;
+                if (isCompleted) {
+                    const correctWords = item.phrase.split(' ');
+                    correctWords.forEach(w => {
+                        html += `<span class="word-chip" style="background:#10b981; border-color:#10b981; cursor:default;">${w}</span>`;
+                    });
+                }
+                html += `</div>
+                </div>`;
+            });
+            container.innerHTML = html;
+            updateSpeakProgressUI();
+        }
+
+        function selectSpeakingWord(phraseIdx, wordIdx) {
+            if (incidentState.locked || state.submitted) return;
+            const bank = document.getElementById(`bank-speaking-${phraseIdx}`);
+            const answer = document.getElementById(`answer-speaking-${phraseIdx}`);
+            const status = document.getElementById(`status-${phraseIdx}`);
+            const item = document.getElementById(`speak-${phraseIdx}`);
+            if (speakStatusArray[phraseIdx]) return;
+            const chips = bank.querySelectorAll('.word-chip');
+            const chip = chips[wordIdx];
+            if (chip.classList.contains('used')) return;
+            chip.classList.add('used');
+            const clone = chip.cloneNode(true);
+            clone.classList.remove('used');
+            clone.onclick = function() {
+                const parent = this.parentNode;
+                const bankEl = document.getElementById(`bank-speaking-${phraseIdx}`);
+                const wordText = this.textContent;
+                const originalChips = bankEl.querySelectorAll('.word-chip');
+                for (let c of originalChips) {
+                    if (c.textContent === wordText && c.classList.contains('used')) {
+                        c.classList.remove('used');
+                        break;
+                    }
+                }
+                parent.removeChild(this);
+                checkSpeakingOrder(phraseIdx);
+            };
+            answer.appendChild(clone);
+            checkSpeakingOrder(phraseIdx);
+        }
+
+        function checkSpeakingOrder(phraseIdx) {
+            const answer = document.getElementById(`answer-speaking-${phraseIdx}`);
+            const status = document.getElementById(`status-${phraseIdx}`);
+            const item = document.getElementById(`speak-${phraseIdx}`);
+            const currentWords = Array.from(answer.querySelectorAll('.word-chip')).map(el => el.textContent);
+            const correctWords = speakingPhrases[phraseIdx].phrase.split(' ');
+            const isCorrect = currentWords.length === correctWords.length &&
+                currentWords.every((word, i) => word === correctWords[i]);
+            if (isCorrect && currentWords.length > 0) {
+                speakStatusArray[phraseIdx] = true;
+                status.textContent = '✅ Completada';
+                status.className = 'status success';
+                item.classList.add('success');
+                const bank = document.getElementById(`bank-speaking-${phraseIdx}`);
+                bank.querySelectorAll('.word-chip').forEach(c => c.classList.add('used'));
+                answer.querySelectorAll('.word-chip').forEach(el => {
+                    el.style.background = '#10b981';
+                    el.style.borderColor = '#10b981';
+                    el.style.cursor = 'default';
+                    el.onclick = null;
+                });
+                updateSpeakProgressUI();
+                saveSpeakState();
+            }
+        }
+
+        function playModel(idx) {
+            const phrase = speakingPhrases[idx].phrase;
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(phrase);
+                utter.lang = 'en-US';
+                utter.rate = 0.65;
+                utter.pitch = 1;
+                const voices = window.speechSynthesis.getVoices();
+                const nativeVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Google UK') || v.name
+                    .includes('Samantha') || v.name.includes('Daniel')));
+                if (nativeVoice) utter.voice = nativeVoice;
+                window.speechSynthesis.speak(utter);
+            } else {
+                showModal({ title: 'No soportado', message: 'Tu navegador no puede reproducir el audio.',
+                    type: 'warning' });
+            }
+        }
+
+        function saveSpeakState() {
+            try { sessionStorage.setItem('speakStatus', JSON.stringify(speakStatusArray)); } catch (e) {}
+        }
+
+        function loadSpeakState() {
+            try {
+                const saved = sessionStorage.getItem('speakStatus');
+                if (saved) { const parsed = JSON.parse(saved); if (Array.isArray(parsed) && parsed.length ===
+                        speakStatusArray.length) speakStatusArray = parsed; }
+            } catch (e) {}
+        }
+
+        function updateSpeakProgressUI() {
+            const container = document.getElementById('speakProgress');
+            if (!container) return;
+            const doneCount = speakStatusArray.filter(v => v).length;
+            let dotsHtml = '';
+            for (let i = 0; i < speakingPhrases.length; i++) {
+                dotsHtml += `<div class="dot ${i < doneCount ? 'done' : ''}"></div>`;
+            }
+            container.innerHTML = dotsHtml;
+        }
+
+        // ============================================================
+        //  WRITING (heredado)
+        // ============================================================
+        function initScrambleState() {
+            writingScrambles.forEach((item, idx) => {
+                const shuffled = [...item.words].sort(() => Math.random() - 0.5);
+                scrambleState[idx] = {
+                    correct: item.correct,
+                    bank: shuffled.map((word, i) => ({ id: `w_${idx}_${i}`, text: word, used: false })),
+                    answerIds: [],
+                    completed: false
+                };
+            });
+        }
+
+        function renderWritingUI() {
+            let html = '';
+            scrambleState.forEach((stateItem, idx) => {
+                html += `<div class="scramble-item ${stateItem.completed ? 'correct' : ''}" id="scrambleWrap-${idx}">
+                    <div class="prompt">${idx+1}. Ordena las palabras:</div>
+                    <div class="word-bank" id="bank-${idx}">`;
+                stateItem.bank.forEach(w => {
+                    html += `<span class="word-chip ${w.used ? 'used' : ''}" onclick="toggleScrambleWord(${idx}, '${w.id}', 'bank')">${w.text}</span>`;
+                });
+                html += `</div><div class="answer-area" id="answer-${idx}">`;
+                stateItem.answerIds.forEach(id => {
+                    const w = stateItem.bank.find(x => x.id === id);
+                    html += `<span class="word-chip" onclick="toggleScrambleWord(${idx}, '${id}', 'answer')">${w.text}</span>`;
+                });
+                html += `</div>
+                    <button class="check-btn" onclick="checkScramble(${idx})" ${stateItem.completed ? 'disabled' : ''}>${stateItem.completed ? '✅ Resuelto' : 'Verificar'}</button>
+                    <div class="result mt-2" id="scrambleResult-${idx}"></div>
+                </div>`;
+            });
+            document.getElementById('writingContainer').innerHTML = html;
+        }
+
+        function toggleScrambleWord(scrambleIdx, wordId, source) {
+            if (incidentState.locked || state.submitted) return;
+            const stateItem = scrambleState[scrambleIdx];
+            if (stateItem.completed) return;
+            if (source === 'bank') {
+                const wordObj = stateItem.bank.find(w => w.id === wordId);
+                if (!wordObj.used) { wordObj.used = true;
+                    stateItem.answerIds.push(wordId); }
+            } else if (source === 'answer') {
+                const wordObj = stateItem.bank.find(w => w.id === wordId);
+                wordObj.used = false;
+                stateItem.answerIds = stateItem.answerIds.filter(id => id !== wordId);
+            }
+            renderWritingUI();
+            try { sessionStorage.setItem('scrambleState', JSON.stringify(scrambleState)); } catch (e) {}
+        }
+
+        function checkScramble(idx) {
+            if (incidentState.locked || state.submitted) return;
+            const stateItem = scrambleState[idx];
+            const currentSentence = stateItem.answerIds.map(id => stateItem.bank.find(w => w.id === id).text).join(' ');
+            if (currentSentence === stateItem.correct) {
+                stateItem.completed = true;
+                renderWritingUI();
+                try { sessionStorage.setItem('scrambleState', JSON.stringify(scrambleState)); } catch (e) {}
+            } else {
+                const resDiv = document.getElementById(`scrambleResult-${idx}`);
+                resDiv.textContent = '❌ Orden incorrecto. Sigue intentando.';
+                resDiv.className = 'result fail mt-2';
+                setTimeout(() => { if (resDiv) resDiv.textContent = ''; }, 2000);
+            }
+        }
+
+        function loadScrambleState() {
+            try {
+                const saved = sessionStorage.getItem('scrambleState');
+                if (saved) { const parsed = JSON.parse(saved); if (Array.isArray(parsed) && parsed.length ===
+                        scrambleState.length) scrambleState = parsed;
+                    renderWritingUI(); }
+            } catch (e) {}
+        }
+
+        // ============================================================
+        //  STATE MANAGEMENT (heredado)
+        // ============================================================
+        function saveState() {
+            if (state.submitted) return;
+            state.timeUsed = Math.floor((Date.now() - state.startTime) / 1000);
+            sessionStorage.setItem('ova_places', JSON.stringify(state));
+        }
+
+        function loadState() {
+            try {
+                const saved = sessionStorage.getItem('ova_places');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    Object.assign(state, parsed);
+                    state.startTime = Date.now() - (parsed.timeUsed * 1000);
+                    Object.keys(state.answers).forEach(key => {
+                        const val = state.answers[key];
+                        const radio = document.querySelector(`input[name="${key}"][value="${val}"]`);
+                        if (radio) { radio.checked = true;
+                            radio.closest('.option-item').classList.add('selected'); }
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function updateProgress() {
+            const ansCount = Object.keys(state.answers).length;
+            document.getElementById('answeredCount').textContent = ansCount;
+            document.getElementById('progressFill').style.width = `${(ansCount / totalQuestions) * 100}%`;
+            document.getElementById('livesDisplay').textContent = '❤️'.repeat(state.lives) + '🖤'.repeat(state.maxLives -
+                state.lives);
+            updateIncidentDisplay();
+        }
+
+        function updateTimer() {
+            if (state.submitted || incidentState.locked) return;
+            const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+            const remain = Math.max(0, state.timeLimit - elapsed);
+            const m = String(Math.floor(remain / 60)).padStart(2, '0');
+            const s = String(remain % 60).padStart(2, '0');
+            document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+            if (remain <= 0) {
+                clearInterval(timerInterval);
+                showModal({ title: '⏰ Tiempo agotado', message: 'El tiempo límite ha terminado. La evaluación se enviará automáticamente.',
+                    type: 'warning', onConfirm: evaluateLogic });
+            }
+        }
+
+        // ============================================================
+        //  EVALUACIÓN Y GUARDADO EN LOCALSTORAGE
+        // ============================================================
+        function submitTestBtn() {
+            if (state.submitted || incidentState.locked) return;
+            const ansCount = Object.keys(state.answers).length;
+            if (ansCount < totalQuestions) {
+                showModal({
+                    title: 'Faltan preguntas',
+                    message: `Has respondido ${ansCount} de ${totalQuestions} preguntas. ¿Deseas enviar de todos modos?`,
+                    type: 'confirm',
+                    onConfirm: evaluateLogic
+                });
+            } else {
+                evaluateLogic();
+            }
+        }
+
+        function evaluateLogic() {
+            state.submitted = true;
+            clearInterval(timerInterval);
+            document.getElementById('testContainer').style.display = 'none';
+            document.getElementById('progressSection').style.display = 'none';
+            document.getElementById('resultsContainer').classList.add('show');
+            window.scrollTo(0, 0);
+
+            let lScore = 0,
+                rScore = 0,
+                gScore = 0;
+
+            const processSection = (prefix, dataObj) => {
+                let sectionCorrect = 0;
+                dataObj.forEach((item, idx) => {
+                    const qNum = idx + 1;
+                    const key = prefix + qNum;
+                    const userAns = state.answers[key] !== undefined ? parseInt(state.answers[key]) : -1;
+                    const correctAns = item.correct;
+                    const opts = document.querySelectorAll(`input[name="${key}"]`);
+                    opts.forEach(opt => {
+                        opt.disabled = true;
+                        const parent = opt.closest('.option-item');
+                        parent.classList.add('disabled');
+                        const val = parseInt(opt.value);
+                        if (val === correctAns) parent.classList.add('correct');
+                        else if (val === userAns && userAns !== correctAns) parent.classList.add('incorrect');
+                    });
+                    if (userAns === correctAns) sectionCorrect++;
+                    else if (userAns !== -1) state.lives = Math.max(0, state.lives - 1);
+                });
+                return sectionCorrect;
+            };
+
+            lScore = processSection('L', listeningData);
+            rScore = processSection('R', readingData);
+            gScore = processSection('G', grammarData);
+
+            state.correctCount = lScore + rScore + gScore;
+            updateProgress();
+
+            const totalScore = Math.round((state.correctCount / totalQuestions) * 100);
+            const lPct = Math.round((lScore / totalListening) * 100);
+            const rPct = Math.round((rScore / totalReading) * 100);
+            const gPct = Math.round((gScore / totalGrammar) * 100);
+
+            const notaBase = (totalScore / 100) * 5;
+            const penalizacion = calcularPenalizacion(incidentState.count);
+            const notaFinal = Math.max(0, notaBase - penalizacion);
+            const notaFinalRedondeada = Math.round(notaFinal * 10) / 10;
+
+            document.getElementById('finalPct').textContent = `${totalScore}%`;
+            document.getElementById('finalGrade').textContent = `Nota: ${notaFinalRedondeada.toFixed(1)} / 5.0`;
+
+            const penaltyEl = document.getElementById('penaltyDisplay');
+            if (incidentState.count > 0) {
+                penaltyEl.innerHTML =
+                    `⚠️ <strong>Penalización:</strong> ${incidentState.count} incidente(s) → -${penalizacion.toFixed(1)} puntos. <span style="color:#94a3b8; font-size:0.85rem;">Nota ajustada de ${notaBase.toFixed(1)} a ${notaFinalRedondeada.toFixed(1)}.</span>`;
+                penaltyEl.style.display = 'block';
+            } else {
+                penaltyEl.style.display = 'none';
+            }
+
+            if (estudianteActual) {
+                document.getElementById('resultStudentInfo').textContent =
+                    `${estudianteActual.nombre} · ${estudianteActual.institucion} · Grado ${estudianteActual.grado}`;
+            }
+
+            const updateRow = (id, score, total, pct) => {
+                document.getElementById(id).textContent = `${score}/${total}`;
+                document.getElementById(id + 'Pct').textContent = `${pct}%`;
+                const nivel = obtenerNivel(pct);
+                document.getElementById(id + 'Level').textContent = nivelTexto(nivel);
+            };
+            updateRow('skListening', lScore, totalListening, lPct);
+            updateRow('skReading', rScore, totalReading, rPct);
+            updateRow('skGrammar', gScore, totalGrammar, gPct);
+            document.getElementById('skFinal').textContent = `${state.correctCount}/${totalQuestions}`;
+            document.getElementById('skFinalPct').textContent = `${totalScore}%`;
+            const nivelFinal = obtenerNivel(totalScore);
+            document.getElementById('skFinalLevel').textContent = nivelTexto(nivelFinal);
+
+            let fbt = `<h4 class="text-xl font-bold mb-3">Resumen de Retroalimentación</h4>`;
+            if (totalScore >= 80) fbt +=
+                `<p class="text-emerald-400 font-medium">✅ ¡Excelente trabajo! Demuestras un gran dominio de las preposiciones y direcciones.</p>`;
+            else if (totalScore >= 60) fbt +=
+                `<p class="text-yellow-400 font-medium">⚠️ Buen intento, pero necesitas repasar el uso de "next to", "across from" y "between".</p>`;
+            else fbt +=
+                `<p class="text-red-400 font-medium">❌ El puntaje es bajo. Te recomendamos repasar la gramática de las preposiciones de lugar.</p>`;
+
+            if (incidentState.count > 0) {
+                fbt +=
+                    `<p class="text-yellow-400 text-sm mt-2">⚠️ <strong>Incidentes registrados:</strong> ${incidentState.count} (${incidentState.records.map(r => r.tipo).join(', ')}) — Penalización aplicada: -${penalizacion.toFixed(1)} puntos.</p>`;
+                if (incidentState.locked) {
+                    fbt +=
+                        `<p class="text-red-400 text-sm font-bold mt-1">🚫 La prueba fue bloqueada por exceder el límite de incidentes.</p>`;
+                }
+            }
+            document.getElementById('feedbackText').innerHTML = fbt;
+
+            const speakingDone = speakStatusArray.every(v => v === true);
+            const writingDone = scrambleState.every(s => s.completed === true);
+
+            const resultado = {
+                ...estudianteActual,
+                listening: { aciertos: lScore, total: totalListening, pct: lPct },
+                reading: { aciertos: rScore, total: totalReading, pct: rPct },
+                grammar: { aciertos: gScore, total: totalGrammar, pct: gPct },
+                promedio: totalScore,
+                nivel: nivelFinal,
+                speakingCompletado: speakingDone,
+                writingCompletado: writingDone,
+                respuestas: state.answers,
+                fecha: new Date().toISOString(),
+                incidentes: incidentState.count,
+                incidentesDetalle: incidentState.records,
+                penalizacion: penalizacion,
+                notaFinal: notaFinalRedondeada,
+                bloqueado: incidentState.locked
+            };
+            guardarResultado(resultado);
+        }
+
+        function obtenerNivel(pct) {
+            if (pct <= 35) return 1;
+            if (pct <= 50) return 2;
+            if (pct <= 70) return 3;
+            return 4;
+        }
+
+        function nivelTexto(n) {
+            const map = { 1: 'Inicial', 2: 'Básico', 3: 'Satisfactorio', 4: 'Avanzado' };
+            return map[n] || '—';
+        }
+
+        function guardarResultado(r) {
+            const datos = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            datos.push(r);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(datos));
+        }
+
+        function obtenerDatos() {
+            return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        }
+
+        // ============================================================
+        //  PANEL DOCENTE (heredado)
+        // ============================================================
+        function verificarLogin() {
+            const nombreDoc = document.getElementById('docenteNombre').value.trim();
+            const correoDoc = document.getElementById('docenteCorreo').value.trim();
+            const pwd = document.getElementById('inputPwd').value.trim();
+
+            if (!nombreDoc || !correoDoc || !pwd) {
+                showModal({ title: 'Campos incompletos', message: 'Completa todos los campos para acceder.',
+                    type: 'warning' });
+                return;
+            }
+            if (!correoDoc.endsWith('@unad.edu.co')) {
+                showModal({ title: 'Correo inválido', message: 'El correo debe ser institucional y terminar en @unad.edu.co',
+                    type: 'warning' });
+                return;
+            }
+            if (pwd !== 'UNAD2026') {
+                showModal({ title: 'Contraseña incorrecta', message: 'La contraseña no coincide.', type: 'warning' });
+                return;
+            }
+
+            document.getElementById('inicioDashboard').style.display = 'none';
+            document.getElementById('panelDocente').style.display = 'block';
+            renderizarPanel();
+        }
+
+        function cerrarPanelDocente() {
+            document.getElementById('panelDocente').style.display = 'none';
+            document.getElementById('inicioDashboard').style.display = 'grid';
+        }
+
+        function renderizarPanel() {
+            const datos = obtenerDatos();
+            const filtroInst = document.getElementById('filtroInstitucion').value;
+            const filtroGrado = document.getElementById('filtroGrado').value;
+            const filtroGenero = document.getElementById('filtroGenero').value;
+
+            let filtrados = datos.filter(d => {
+                if (filtroInst && d.institucion !== filtroInst) return false;
+                if (filtroGrado && d.grado !== filtroGrado) return false;
+                if (filtroGenero && d.genero !== filtroGenero) return false;
+                return true;
+            });
+
+            const total = filtrados.length;
+            const promListening = total ? Math.round(filtrados.reduce((s, d) => s + d.listening.pct, 0) / total) : 0;
+            const promReading = total ? Math.round(filtrados.reduce((s, d) => s + d.reading.pct, 0) / total) : 0;
+            const promGrammar = total ? Math.round(filtrados.reduce((s, d) => s + d.grammar.pct, 0) / total) : 0;
+            const niveles = [0, 0, 0, 0];
+            const totalIncidentes = filtrados.reduce((s, d) => s + (d.incidentes || 0), 0);
+            const bloqueados = filtrados.filter(d => d.bloqueado === true).length;
+
+            filtrados.forEach(d => {
+                const n = d.nivel || obtenerNivel(d.promedio);
+                if (n >= 1 && n <= 4) niveles[n - 1]++;
+            });
+
+            document.getElementById('kpiGrid').innerHTML = `
+                <div class="kpi-card"><div class="valor">${total}</div><div class="etiqueta">Evaluados</div></div>
+                <div class="kpi-card"><div class="valor">${promListening}%</div><div class="etiqueta">Prom. Listening</div></div>
+                <div class="kpi-card"><div class="valor">${promReading}%</div><div class="etiqueta">Prom. Reading</div></div>
+                <div class="kpi-card"><div class="valor">${promGrammar}%</div><div class="etiqueta">Prom. Grammar</div></div>
+                <div class="kpi-card"><div class="valor">${niveles[0]}</div><div class="etiqueta">Nivel 1</div></div>
+                <div class="kpi-card"><div class="valor">${niveles[1]}</div><div class="etiqueta">Nivel 2</div></div>
+                <div class="kpi-card"><div class="valor">${niveles[2]}</div><div class="etiqueta">Nivel 3</div></div>
+                <div class="kpi-card"><div class="valor">${niveles[3]}</div><div class="etiqueta">Nivel 4</div></div>
+                <div class="kpi-card"><div class="valor" style="color:#facc15;">${totalIncidentes}</div><div class="etiqueta">Total incidentes</div></div>
+                <div class="kpi-card"><div class="valor" style="color:#ef4444;">${bloqueados}</div><div class="etiqueta">Bloqueados</div></div>
+            `;
+
+            const tbody = document.getElementById('tbodyResultados');
+            tbody.innerHTML = '';
+            filtrados.forEach((d, i) => {
+                const nivelGlobal = d.nivel || obtenerNivel(d.promedio);
+                const notaFinal = d.notaFinal !== undefined ? d.notaFinal : (d.promedio / 100 * 5);
+                const incidentes = d.incidentes || 0;
+                const penalizacion = d.penalizacion || 0;
+                const bloqueado = d.bloqueado || false;
+                let estado = 'Normal';
+                let estadoClase = 'estado-normal';
+                if (bloqueado) { estado = 'Bloqueado';
+                    estadoClase = 'estado-bloq'; } else if (incidentes > 0) { estado = 'Amonestado';
+                    estadoClase = 'estado-amones'; }
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${d.nombre}</td>
+                    <td>${d.institucion}</td>
+                    <td>${d.grado}</td>
+                    <td>${d.listening.pct}%</td>
+                    <td>${d.reading.pct}%</td>
+                    <td>${d.grammar.pct}%</td>
+                    <td><strong>${d.promedio}</strong> / 100</td>
+                    <td><span class="nivel-badge nivel-${nivelGlobal}">Nivel ${nivelGlobal}</span></td>
+                    <td><span style="font-weight:600; ${incidentes > 0 ? 'color:#facc15;' : 'color:#94a3b8;'}">${incidentes}</span></td>
+                    <td><span style="font-weight:600; ${penalizacion > 0 ? 'color:#f87171;' : 'color:#94a3b8;'}">-${penalizacion.toFixed(1)}</span></td>
+                    <td><span class="estado-badge ${estadoClase}">${estado}</span></td>
+                    <td><button class="btn btn-outline" style="font-size:11px; padding:4px 8px;" onclick="verInformeDocente(${i})">📄</button></td>
+                    <td><button class="btn btn-outline" style="font-size:11px; padding:4px 8px;" onclick="verDetalleDocente(${i})">🔍</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+            window._datosFiltrados = filtrados;
+        }
+
+        function calificacionCualitativa(nota) {
+            if (nota < 3.0) return { texto: 'Bajo', clase: 'calif-bajo' };
+            if (nota < 4.0) return { texto: 'Básico', clase: 'calif-basico' };
+            if (nota < 4.6) return { texto: 'Alto', clase: 'calif-alto' };
+            return { texto: 'Superior', clase: 'calif-superior' };
+        }
+
+        // ============================================================
+        //  INFORME Y DETALLE (docente)
+        // ============================================================
+        function verInformeDocente(index) {
+            const datos = window._datosFiltrados || [];
+            if (!datos.length || index >= datos.length) return;
+            const d = datos[index];
+            const fortaleza = d.listening.pct >= d.reading.pct && d.listening.pct >= d.grammar.pct ? 'Listening' :
+                d.reading.pct >= d.grammar.pct ? 'Reading' : 'Grammar';
+            const areaMejora = d.listening.pct <= d.reading.pct && d.listening.pct <= d.grammar.pct ? 'Listening' :
+                d.reading.pct <= d.grammar.pct ? 'Reading' : 'Grammar';
+            const nivelMejora = obtenerNivel(d[areaMejora.toLowerCase()].pct);
+
+            const incidentes = d.incidentes || 0;
+            const detalleInc = (d.incidentesDetalle || []).map(r => r.tipo).join(', ') || 'Ninguno';
+
+            const contenido = `
+                <p><strong>Estudiante:</strong> ${d.nombre}</p>
+                <p><strong>Institución:</strong> ${d.institucion} · Grado ${d.grado}</p>
+                <hr style="margin:16px 0; border-color:#1e3a5f;">
+                <h4 style="color:#93bbfc;">✅ Fortaleza</h4>
+                <p>${fortaleza} (${d[fortaleza.toLowerCase()].pct}%)</p>
+                <h4 style="color:#93bbfc; margin-top:16px;">📌 Área a reforzar</h4>
+                <p>${areaMejora} (Nivel ${nivelMejora}) – ${nivelTexto(nivelMejora)}</p>
+                <p><strong>Consejo:</strong> ${planMejora(areaMejora, nivelMejora)}</p>
+                <hr style="margin:16px 0; border-color:#1e3a5f;">
+                <p style="font-size:13px; color:#94a3b8;">Speaking (Linking): ${d.speakingCompletado ? '✅ Completado' : '❌ Pendiente'} · Writing: ${d.writingCompletado ? '✅ Completado' : '❌ Pendiente'}</p>
+                <hr style="margin:16px 0; border-color:#1e3a5f;">
+                <h4 style="color:#facc15;">⚠️ Incidentes</h4>
+                <p><strong>Total:</strong> ${incidentes} / 3</p>
+                <p><strong>Detalle:</strong> ${detalleInc}</p>
+                <p><strong>Penalización:</strong> -${(d.penalizacion || 0).toFixed(1)} puntos</p>
+                <p><strong>Estado:</strong> ${d.bloqueado ? '🚫 Bloqueado' : (incidentes > 0 ? '⚠️ Amonestado' : '✅ Normal')}</p>
+                <p><strong>Nota final:</strong> ${(d.notaFinal || (d.promedio/100*5)).toFixed(1)} / 5.0</p>
+            `;
+            document.getElementById('modalInformeTitulo').textContent = `Informe de ${d.nombre}`;
+            document.getElementById('modalInformeContenido').innerHTML = contenido;
+            document.getElementById('modalInformeDocente').classList.add('active');
+        }
+
+        function planMejora(area, nivel) {
+            const map = {
+                'Listening': { 1: 'Escucha diálogos de direcciones y repite las frases con preposiciones.',
+                    2: 'Escucha con atención las preposiciones y la entonación.',
+                    3: 'Practica con audios más rápidos sobre ubicaciones.',
+                    4: 'Escucha noticias y reportes de tráfico.' },
+                'Reading': { 1: 'Lee textos muy cortos sobre direcciones y subraya las preposiciones.',
+                    2: 'Lee párrafos y escribe las instrucciones de dirección.',
+                    3: 'Lee mapas y descripciones de rutas.',
+                    4: 'Lee guías turísticas y planos de ciudades.' },
+                'Grammar': { 1: 'Repasa la tabla de preposiciones de lugar (next to, across from, between).',
+                    2: 'Practica con ejercicios de completar espacios.',
+                    3: 'Crea oraciones propias usando preposiciones.',
+                    4: 'Profundiza en el uso de "on the corner", "at the end of", etc.' }
+            };
+            return (map[area] && map[area][nivel]) ? map[area][nivel] : 'Refuerza con práctica constante.';
+        }
+
+        function verDetalleDocente(index) {
+            const datos = window._datosFiltrados || [];
+            if (!datos.length || index >= datos.length) return;
+            const d = datos[index];
+            const respuestas = d.respuestas || {};
+
+            let html = `
+                <p><strong>Estudiante:</strong> ${d.nombre} · <strong>Institución:</strong> ${d.institucion} · <strong>Grado:</strong> ${d.grado}</p>
+                <table class="detalle-tabla">
+                    <thead><tr><th>#</th><th>Área</th><th>Respuesta</th><th>Correcta</th><th>Resultado</th></tr></thead>
+                    <tbody>
+            `;
+            const todas = [
+                ...listeningData.map((p, i) => ({ ...p, area: 'Listening', pref: 'L', idx: i + 1 })),
+                ...readingData.map((p, i) => ({ ...p, area: 'Reading', pref: 'R', idx: i + 1 })),
+                ...grammarData.map((p, i) => ({ ...p, area: 'Grammar', pref: 'G', idx: i + 1 }))
+            ];
+            todas.forEach(p => {
+                const key = p.pref + p.idx;
+                const userAns = respuestas[key] !== undefined ? parseInt(respuestas[key]) : -1;
+                const correcta = p.correct;
+                const esCorrecta = userAns === correcta;
+                const letraUser = userAns >= 0 ? String.fromCharCode(65 + userAns) : '—';
+                const letraCorrecta = String.fromCharCode(65 + correcta);
+                html += `<tr>
+                    <td>${p.idx}</td>
+                    <td>${p.area}</td>
+                    <td>${letraUser}</td>
+                    <td>${letraCorrecta}</td>
+                    <td class="${esCorrecta ? 'correcta' : 'incorrecta'}">${esCorrecta ? '✅' : '❌'}</td>
+                </tr>`;
+            });
+            html += `</tbody></table>
+                <div style="display:flex; gap:20px; flex-wrap:wrap; margin-top:12px;">
+                    <div><strong>Listening:</strong> ${d.listening.pct}%</div>
+                    <div><strong>Reading:</strong> ${d.reading.pct}%</div>
+                    <div><strong>Grammar:</strong> ${d.grammar.pct}%</div>
+                    <div><strong>Promedio:</strong> ${d.promedio} / 100</div>
+                    <div><strong>Incidentes:</strong> ${d.incidentes || 0}</div>
+                    <div><strong>Penalización:</strong> -${(d.penalizacion || 0).toFixed(1)}</div>
+                    <div><strong>Estado:</strong> ${d.bloqueado ? 'Bloqueado' : (d.incidentes > 0 ? 'Amonestado' : 'Normal')}</div>
+                    <div><strong>Nota final:</strong> ${(d.notaFinal || (d.promedio/100*5)).toFixed(1)}</div>
+                </div>
+            `;
+            document.getElementById('modalDetalleTitulo').textContent = `Detalle – ${d.nombre}`;
+            document.getElementById('modalDetalleContenido').innerHTML = html;
+            document.getElementById('modalDetalle').classList.add('active');
+        }
+
+        function cerrarModalInforme() { document.getElementById('modalInformeDocente').classList.remove('active'); }
+
+        function cerrarModalDetalle() { document.getElementById('modalDetalle').classList.remove('active'); }
+
+        // ============================================================
+        //  EXPORTACIONES Y LIMPIEZA
+        // ============================================================
+        function exportarCSV() {
+            const datos = obtenerDatos();
+            if (!datos.length) return showModal({ title: 'Exportar', message: 'No hay datos almacenados.',
+                type: 'info' });
+            const cabeceras = ['Nombre', 'Institución', 'Grado', 'Género', 'Documento', 'Listening%', 'Reading%',
+                'Grammar%', 'Promedio', 'Nivel', 'SpeakingOK', 'WritingOK', 'Incidentes', 'Penalización', 'NotaFinal',
+                'Estado', 'Fecha'
+            ];
+            let csv = cabeceras.join(',') + '\n';
+            datos.forEach(d => {
+                const incidentes = d.incidentes || 0;
+                const penalizacion = (d.penalizacion || 0).toFixed(1);
+                const notaFinal = (d.notaFinal || (d.promedio / 100 * 5)).toFixed(1);
+                const estado = d.bloqueado ? 'Bloqueado' : (incidentes > 0 ? 'Amonestado' : 'Normal');
+                csv += [
+                    `"${d.nombre}"`, `"${d.institucion}"`, `"${d.grado}"`, `"${d.genero}"`, `"${d.documento}"`,
+                    d.listening.pct, d.reading.pct, d.grammar.pct, d.promedio, d.nivel || obtenerNivel(d.promedio),
+                    d.speakingCompletado ? 1 : 0, d.writingCompletado ? 1 : 0,
+                    incidentes, penalizacion, notaFinal, estado, `"${d.fecha}"`
+                ].join(',') + '\n';
+            });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+            link.download = `Resultados_Places_${new Date().toISOString().slice(0,10)}.csv`;
+            link.click();
+        }
+
+        function exportarJSON() {
+            const datos = obtenerDatos();
+            if (!datos.length) return;
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' }));
+            link.download = `Resultados_Places_${new Date().toISOString().slice(0,10)}.json`;
+            link.click();
+        }
+
+        function limpiarDatos() {
+            if (confirm('¿Borrar TODOS los datos permanentemente?')) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderizarPanel();
+            }
+        }
+
+        // ============================================================
+        //  OTRAS FUNCIONES (heredadas)
+        // ============================================================
+        function confirmClearAll() {
+            if (state.submitted || incidentState.locked) return;
+            showModal({
+                title: 'Confirmar limpieza',
+                message: '¿Borrar todas tus respuestas? Esta acción no se puede deshacer.',
+                type: 'confirm',
+                onConfirm: () => {
+                    state.answers = {};
+                    state.lives = state.maxLives;
+                    sessionStorage.removeItem('ova_places');
+                    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+                    document.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+                    updateProgress();
+                }
+            });
+        }
+
+        function downloadResults() {
+            if (!state.submitted) {
+                showModal({ title: 'Aviso', message: 'Debes terminar la prueba antes de descargar los resultados.',
+                    type: 'info' });
+                return;
+            }
+            const data =
+                `RESULTADOS OVA PLACES & DIRECTIONS\nFecha: ${new Date().toLocaleString()}\nAciertos: ${state.correctCount}/${totalQuestions}\nPorcentaje: ${Math.round((state.correctCount/totalQuestions)*100)}%\nIncidentes: ${incidentState.count}\nPenalización: -${calcularPenalizacion(incidentState.count).toFixed(1)}\n\nUNAD PIC-ET`;
+            const blob = new Blob([data], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `Resultados_Places_${Date.now()}.txt`;
+            a.click();
+        }
+
+        function goToNext() {
+            showModal({ title: 'Redirección', message: 'Avanzando al Módulo 4... (Simulación)', type: 'success' });
+        }
+
+        function restartTest() {
+            sessionStorage.removeItem('ova_places');
+            sessionStorage.removeItem('scrambleState');
+            sessionStorage.removeItem('speakStatus');
+            sessionStorage.removeItem('incidentState');
+            location.reload();
+        }
+
+        // ============================================================
+        //  DESCARGA OFFLINE
+        // ============================================================
+        function downloadOfflineOVA() {
+            const btn = document.querySelector('.btn-download-offline');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '⏳ Generando...';
+            btn.disabled = true;
+            setTimeout(() => {
+                try {
+                    const htmlContent = document.documentElement.outerHTML;
+                    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'OVA_Places_Offline.html';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(() => { URL.revokeObjectURL(url); }, 150);
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    showModal({ title: '✅ Descarga exitosa', message: 'El archivo se ha descargado. Funciona sin Internet.',
+                        type: 'success' });
+                } catch (e) {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    showModal({ title: 'Error', message: 'Ocurrió un problema al generar el archivo.',
+                    type: 'warning' });
+                }
+            }, 100);
+        }
+
+        // ============================================================
+        //  INIT
+        // ============================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSpeakState();
+            loadScrambleState();
+            loadIncidentState();
+        });
+
+        document.addEventListener('keydown', e => { if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'J', 'C']
+                    .includes(e.key.toUpperCase()))) e.preventDefault(); });
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    </script>
+</body>
+</html>
